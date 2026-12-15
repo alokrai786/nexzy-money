@@ -1291,3 +1291,32 @@ export default function CalculatorWrapper({ activeId }: CalculatorWrapperProps) 
   // Keyed so each calculator starts from its own defaults when switched.
   return <CalculatorBody key={def.id} def={def} />;
 }
+
+import Link from 'next/link';
+
+export interface CalculatorCardProps {
+  href: string;
+  title: string;
+  description: string;
+  icon: string;
+}
+
+export function CalculatorCard({ href, title, description, icon }: CalculatorCardProps) {
+  return (
+    <Link
+      href={href}
+      className="card p-6 hover:border-blue-300 hover:shadow-md transition flex flex-col justify-between group"
+    >
+      <div>
+        <div className="text-3xl">{icon}</div>
+        <h3 className="text-xl font-bold mt-4 group-hover:text-blue-700 transition">
+          {title}
+        </h3>
+        <p className="text-slate-600 text-sm mt-2 leading-6">{description}</p>
+      </div>
+      <div className="text-blue-700 text-sm font-bold mt-5">
+        Calculate now →
+      </div>
+    </Link>
+  );
+}
