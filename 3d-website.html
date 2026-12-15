@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexzyMoney - Professional 3D Finance Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.css">
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --bg-secondary: #111827;
+      --fg: #f0f4f8;
+      --muted: #6b7a8c;
+      --accent: #00d4aa;
+      --accent-glow: rgba(0, 212, 170, 0.4);
+      --card: #1a2230;
+      --border: #2a3a4f;
+      --gold: #d4a853;
+      --gold-light: rgba(212, 168, 83, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* 3D Background Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.6;
+      animation: float 20s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, #1a1f3a 0%, #0d1117 100%);
+      top: -100px;
+      left: -100px;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--accent);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: 5s;
+    }
+
+    .orb-3 {
+      width: 200px;
+      height: 200px;
+      background: var(--gold);
+      bottom: -50px;
+      right: -50px;
+      animation-delay: 10s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+
+    /* Navigation */
+    .nav {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 30px;
+      z-index: 100;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 1.1rem;
+      padding: 12px 24px;
+      border-radius: 50px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--bg);
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+
+    /* Header */
+    .header {
+      padding: 100px 20px 40px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 3.5rem;
+      background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .header p {
+      font-size: 1.3rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    /* Calculators Grid */
+    .calculators {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .calc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 30px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .calc-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .calc-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .calc-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 40px var(--accent-glow);
+    }
+
+    .calc-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      font-size: 2rem;
+    }
+
+    .calc-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .calc-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* 3D Calculator Preview */
+    .calc-preview {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      margin-top: 20px;
+      background: var(--bg-secondary);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Feature Highlights */
+    .features {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    /* CTA Section */
+    .cta {
+      position: relative;
+      padding: 100px 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 50%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .cta h2 {
+      font-size: 3rem;
+      background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 15px 40px;
+      background: var(--accent);
+      color: var(--bg);
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px var(--accent-glow);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 50px var(--accent-glow);
+    }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin-top: 60px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header h1 { font-size: 2.5rem; }
+      .nav { gap: 15px; }
+      .nav-link { padding: 8px 16px; font-size: 0.9rem; }
+      .section-title { font-size: 2rem; }
+      .stats { gap: 30px; }
+      .stat-number { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 3D Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <a href="#" class="nav-link active">Home</a>
+    <a href="#calculators" class="nav-link">Calculators</a>
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#cta" class="nav-link">Get Started</a>
+  </nav>
+
+  <!-- Header -->
+  <header class="header">
+    <h1>NexzyMoney</h1>
+    <p>India's Most Comprehensive Financial Calculator Platform</p>
+  </header>
+
+  <!-- Calculators Section -->
+  <section class="calculators" id="calculators">
+    <div class="section">
+      <h2 class="section-title">All 45+ Calculators</h2>
+      <div class="cal-grid">
+        <!-- GenZ Finance Cards -->
+        <div class="calc-card" onclick="showCalc('goals')">
+          <div class="calc-icon">🎯</div>
+          <h3>Goals (₹1 Crore)</h3>
+          <p>Reverse SIP calculator to find monthly investment needed to hit ₹1 Crore wealth milestone</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('sipGoal')">
+          <div class="calc-icon">💰</div>
+          <h3>SIP Goal (₹1-10 Cr)</h3>
+          <p>Monthly SIP and timeline planner for ₹1 Crore to ₹10 Crore wealth milestones</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('goalTracker')">
+          <div class="calc-icon">📊</div>
+          <h3>Goal Tracker</h3>
+          <p>Interactive target milestone tracker, boost simulator, and progress roadmap</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('moneyScore')">
+          <div class="calc-icon">💪</div>
+          <h3>Money Score</h3>
+          <p>0-100 financial health diagnostic across savings, EMI, emergency fund, and insurance</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('doubleMoney')">
+          <div class="calc-icon">⚡</div>
+          <h3>Double Money</h3>
+          <p>Rule of 72, 114, 144 quick estimator for 2×, 3×, and 4× wealth doubling time</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('forex')">
+          <div class="calc-icon">💱</div>
+          <h3>Forex Converter</h3>
+          <p>Currency converter with bank forex markup + 18% GST estimator and trip budget tool</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('rentBuy')">
+          <div class="calc-icon">🏠</div>
+          <h3>Rent or Buy?</h3>
+          <p>Long-term net-worth comparison between buying property on EMI vs. renting and investing surplus</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('savedPlans')">
+          <div class="calc-icon">💾</div>
+          <h3>Saved Plans</h3>
+          <p>Offline workspace to inspect and compare saved calculation scenarios</p>
+        </div>
+
+        <!-- Loans & EMI Cards -->
+        <div class="calc-card" onclick="showCalc('homeLoan')">
+          <div class="calc-icon">🏦</div>
+          <h3>Home Loan EMI</h3>
+          <p>Home, Personal, Car, and Education EMI with full amortization schedule</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('personalLoan')">
+          <div class="calc-icon">💳</div>
+          <h3>Personal Loan</h3>
+          <p>Short-to-medium-term unsecured personal loan EMI and interest burden breakdown</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('carLoan')">
+          <div class="calc-icon">🚗</div>
+          <h3>Car Loan</h3>
+          <p>Vehicle financing EMI and total ownership interest cost</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('prepaySaver')">
+          <div class="calc-icon">💸</div>
+          <h3>Prepay Saver</h3>
+          <p>Simulates lump-sum or recurring extra principal prepayments to measure interest saved</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('loanSwitch')">
+          <div class="calc-icon">🔄</div>
+          <h3>Switch & Save</h3>
+          <p>Balance-transfer comparison factoring interest rate drop and processing fees</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('debtFree')">
+          <div class="calc-icon">🗺️</div>
+          <h3>Debt Free</h3>
+          <p>Compare Debt Avalanche (highest interest first) vs. Debt Snowball (smallest balance first)</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('goldLoan')">
+          <div class="calc-icon">🏆</div>
+          <h3>Gold Loan</h3>
+          <p>Loan eligibility based on RBI 75% LTV guidelines, interest load, and EMI</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('emiReminder')">
+          <div class="calc-icon">📅</div>
+          <h3>EMI Reminder</h3>
+          <p>Automated loan payment scheduler and calendar view with snooze functionality</p>
+        </div>
+
+        <!-- SIP & Mutual Funds Cards -->
+        <div class="calc-card" onclick="showCalc('sip')">
+          <div class="calc-icon">📈</div>
+          <h3>SIP Calculator</h3>
+          <p>Systematic Investment Plan with regular, step-up, and goal modes</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('stepUpSip')">
+          <div class="calc-icon">📈</div>
+          <h3>Step-Up SIP</h3>
+          <p>Simulates annual percentage increases in monthly SIP contribution</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('swp')">
+          <div class="calc-icon">💵</div>
+          <h3>SWP Calculator</h3>
+          <p>Systematic Withdrawal Plan for monthly retirement cashflow and corpus longevity</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('lumpsum')">
+          <div class="calc-icon">💰</div>
+          <h3>Lumpsum</h3>
+          <p>One-time mutual fund compounding with inflation adjustment and doubling time</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('cagr')">
+          <div class="calc-icon">📊</div>
+          <h3>CAGR Calculator</h3>
+          <p>Compound Annual Growth Rate and absolute return calculator</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('fd')">
+          <div class="calc-icon">🏦</div>
+          <h3>Fixed Deposit</h3>
+          <p>FD and quarterly-compounding return estimator</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('rd')">
+          <div class="calc-icon">🔄</div>
+          <h3>Recurring Deposit</h3>
+          <p>RD calculator with quarterly compounding</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('stockAvg')">
+          <div class="calc-icon">📊</div>
+          <h3>Stock Average</h3>
+          <p>Multi-lot stock purchase averaging, break-even price, and P&L impact</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('stockPnL')">
+          <div class="calc-icon">📈</div>
+          <h3>Stock P&L</h3>
+          <p>Realized and unrealized equity profit/loss, net return %, and break-even price</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('dividend')">
+          <div class="calc-icon">💸</div>
+          <h3>Dividend Yield</h3>
+          <p>Annual/monthly dividend income, current yield, and yield-on-cost projections</p>
+        </div>
+
+        <!-- Tax & Salary Cards -->
+        <div class="calc-card" onclick="showCalc('incomeTax')">
+          <div class="calc-icon">📋</div>
+          <h3>Income Tax</h3>
+          <p>FY 2026-27 New vs. Old Regime comparison with slabs, rebate, and surcharge</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('hra')">
+          <div class="calc-icon">🏠</div>
+          <h3>HRA Exemption</h3>
+          <p>Section 10(13A) House Rent Allowance tax exemption for Metro and Non-Metro cities</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('capitalGains')">
+          <div class="calc-icon">📊</div>
+          <h3>Capital Gains</h3>
+          <p>FY 2026-27 STCG and LTCG tax across stocks, property, and crypto</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('cryptoTax')">
+          <div class="calc-icon">₿</div>
+          <h3>Crypto Tax</h3>
+          <p>Section 115BBH flat 30% tax + 4% cess and 1% TDS u/s 194S for Virtual Digital Assets</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('ctcInhand')">
+          <div class="calc-icon">💼</div>
+          <h3>In-Hand Salary</h3>
+          <p>Converts annual CTC to monthly take-home pay with PF, tax, and allowance breakdowns</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('salaryHike')">
+          <div class="calc-icon">📈</div>
+          <h3>Salary Hike</h3>
+          <p>Calculates revised CTC and actual net in-hand monthly bump after tax</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('jobCompare')">
+          <div class="calc-icon">🤝</div>
+          <h3>Job Offer Compare</h3>
+          <p>Side-by-side comparison of two job offers across fixed pay, variable bonus, PF, tax</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('gratuity')">
+          <div class="calc-icon">🏥</div>
+          <h3>Gratuity</h3>
+          <p>Statutory payout under Payment of Gratuity Act, 1972 (15/26 formula and ₹20L exemption)</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('bonus')">
+          <div class="calc-icon">💰</div>
+          <h3>Bonus Calculator</h3>
+          <p>Statutory bonus (Code on Wages) and performance bonus payout estimator</p>
+        </div>
+
+        <!-- Retirement & Insurance Cards -->
+        <div class="calc-card" onclick="showCalc('retirement')">
+          <div class="calc-icon">🌟</div>
+          <h3>Retirement Planner</h3>
+          <p>Inflation-adjusted retirement corpus planner with Lean, Standard, and Fat FIRE readiness</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('fireEngine')">
+          <div class="calc-icon">🔥</div>
+          <h3>FIRE Engine</h3>
+          <p>Dedicated Lean, Standard, and Fat FIRE corpus target and SWR simulator</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('nps')">
+          <div class="calc-icon">📛</div>
+          <h3>NPS Calculator</h3>
+          <p>National Pension System maturity corpus, 60% lump sum ÷ 40% annuity, and 80CCD tax benefits</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('npsVatsalya')">
+          <div class="calc-icon">👶</div>
+          <h3>NPS Vatsalya</h3>
+          <p>PFRDA minor pension scheme projector until age 18 with Tier-I transition modeling</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('epf')">
+          <div class="calc-icon">💼</div>
+          <h3>EPF Calculator</h3>
+          <p>Employee Provident Fund maturity at 8.25% p.a. (employee + employer + EPS split)</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('ppf')">
+          <div class="calc-icon">🏦</div>
+          <h3>PPF Calculator</h3>
+          <p>Public Provident Fund 7.1% tax-free compounding across 15+ years</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('sukanya')">
+          <div class="calc-icon">👧</div>
+          <h3>Sukanya Samriddhi</h3>
+          <p>8.2% tax-free girl-child savings and 21-year maturity planner</p>
+        </div>
+
+        <!-- Business & GST Cards -->
+        <div class="calc-card" onclick="showCalc('gst')">
+          <div class="calc-icon">📊</div>
+          <h3>GST Calculator</h3>
+          <p>Add/Remove GST with CGST, SGST, IGST splits and CBIC rate slabs (0-28%)</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('jewellery')">
+          <div class="calc-icon">💍</div>
+          <h3>Jewellery Cost</h3>
+          <p>Total gold jewellery price estimator factoring gold rate, making charges, wastage, and 3% GST</p>
+        </div>
+
+        <div class="calc-card" onclick="showCalc('brokerage')">
+          <div class="calc-icon">📈</div>
+          <h3>Brokerage Calculator</h3>
+          <p>Equity Delivery and Intraday brokerage, STT, exchange fees, stamp duty, DP charges, GST</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="section">
+      <div class="section-title">Why Choose NexzyMoney?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Lightning Fast</h3>
+          <p>All calculators respond instantly with accurate calculations using proven financial formulas</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Offline-First</h3>
+          <p>Core functionality works offline with data stored in Room Database v7</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3>Beautiful UI</h3>
+          <p>Professional 3D interface with smooth animations and glassmorphism design</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Secure & Private</h3>
+          <p>Bank-grade encryption, biometric login, and FLAG_SECURE screen protection</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>PDF Reports</h3>
+          <p>Multi-page watermarked A4 PDF report export with interactive charts</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>Multi-Lingual</h3>
+          <p>English + Hindi localization with System/Dark/Light theme support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div>
+      <h2>Start Your Financial Journey Today</h2>
+      <p>Join 500,000+ users managing their finances with NexzyMoney's comprehensive calculator suite</p>
+      <a href="#" class="cta-btn">Get Started Free</a>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-number">45+</div>
+      <div class="stat-label">Calculators</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">10M+</div>
+      <div class="stat-label">Users</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">₹1Cr+</div>
+      <div class="stat-label">SIP Goals</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">₹500Cr+</div>
+      <div class="stat-label">Assets Managed</div>
+    </div>
+  </div>
+
+  <!-- Calculator Preview Modal -->
+  <div id="calcModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <div id="calcContent"></div>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/controls/OrbitControls": "https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js",
+      "chart.js": "https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js"
+    }
+  }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/controls/OrbitControls.js';
+    import Chart from 'chart.js';
+
+    // Initialize Three.js scene
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a0e17);
+
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 50;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    // Create 3D orbs
+    function createOrb(color, size, position) {
+      const geometry = new THREE.SphereGeometry(size, 32, 32);
+      const material = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.6 });
+      const orb = new THREE.Mesh(geometry, material);
+      orb.position.copy(position);
+      scene.add(orb);
+      return orb;
+    }
+
+    createOrb(0x1a1f3a, 8, new THREE.Vector3(-10, -10, 0));
+    createOrb(0x00d4aa, 5, new THREE.Vector3(15, 10, 0));
+    createOrb(0xd4a853, 3, new THREE.Vector3(-15, 15, 0));
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+    scene.add(ambientLight);
+
+    const pointLight = new THREE.PointLight(0x00d4aa, 2);
+    pointLight.position.set(10, 10, 10);
+    scene.add(pointLight);
+
+    // Animation loop
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // Resize handling
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Calculator modal functionality
+    const modal = document.getElementById('calcModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const calcContent = document.getElementById('calcContent');
+    const closeBtn = document.querySelector('.close-btn');
+
+    // Calculator data
+    const calculators = {
+      goals: {
+        title: 'Goals (₹1 Crore Reverse SIP)',
+        content: `
+          <h3>Goals Calculator - Reverse SIP</h3>
+          <p>Find the monthly investment needed to hit ₹1 Crore.</p>
+          <p><strong>Formula:</strong> FV = P × ((1 + r)^n - 1) / r × (1 + r)</p>
+          <p>Where FV = ₹1 Crore, r = monthly rate, n = total months</p>
+          <p><strong>Example:</strong> At 12% annual return for 15 years, need ≈ ₹22,500/month</p>
+          <button class="cta-btn" style="margin-top: 15px; padding: 10px 20px;">Calculate Now</button>
+        `
+      },
+      sipGoal: {
+        title: 'SIP Goal (₹1-10 Cr Wealth Milestones)',
+        content: `
+          <h3>SIP Goal Calculator</h3>
+          <p>Monthly SIP and timeline planner for ₹1 Crore to ₹10 Crore wealth milestones.</p>
+          <p>Enter your target amount, expected return, and monthly investment capacity.</p>
+          <p>Output: Time required to reach target and suggested SIP increases.</p>
+          <button class="cta-btn" style="margin-top: 15px; padding: 10px 20px;">Plan My SIP</button>
+        `
+      },
+      goalTracker: {
+        title: 'Goal Tracker',
+        content: `
+          <h3>Goal Tracker</h3>
+          <p>Interactive target milestone tracker, boost simulator, and progress roadmap.</p>
+          <p>Set multiple financial targets (home, travel, emergency, etc.) and track progress.</p>
+          <p>Boost simulator: See impact of additional contributions.</p>
+          <button class="cta-btn" style="margin-top: 15px; padding: 10x 20px;">Track Goals</button>
+        `
+      },
+      moneyScore: {
+        title: 'Money Score (0-100)',
+        content: `
+          <h3>Financial Health Diagnostic</h3>
+          <p>Score across 4 pillars (25% each):</p>
+          <ul>
+            <li>Savings Rate: (Monthly Savings / Monthly Income) × 100</li>
+            <li>EMI Burden: (Total EMIs / Income) × 100 (inverted)</li>
+            <li>Emergency Fund: Months of expenses covered</li>
+            <li>Insurance Coverage: Sum Insured / Annual Income × 10</li>
+          </ul>
+          <p>Total Score: Sum of all components (max 200, normalized to 100)</p>
+          <button class="cta-btn" style="margin-top: 15px; padding: 10px 20px;">Check My Score</button>
+        `
+      },
+      doubleMoney: {
+        title: 'Double Money (Rules 72/114/144)',
+        content: `
+          <h3>Wealth Doubling Estimator</h3>
+          <p>Quick rules for estimating doubling/tripling/quadrupling time:</p>
+          <ul>
+            <li>Rule of 72: Years to double = 72 / Annual Interest Rate</li>
+            <li>Rule of 114: Years to triple = 114 / Annual Interest Rate</li>
+            <li>Rule of 144: Years to quadruple = 144 / Annual Interest Rate</li>
+          </ul>
+          <p>At 6%: Double in 12 years, Triple in 19 years, Quadruple in 24 years</p>
+          <button class="cta-btn" style="margin-top: 15px; padding: 10px 20px;">Calculate</button>
+        `
+      },
+      forex: {
+        title: 'Forex Converter',
+        content: `
+          <h3>Currency Converter</h3>
+          <p>Convert between USD, EUR, GBP, AED, SGD, JPY → INR</p>
+          <p>Add bank forex markup (1-3%) and calculate 18% GST on foreign exchange</p>
+          <p>International trip budget planning tool</p>
+          <p><strong>Formula:</strong> Final Amount = Original × Rate × (1 - Markup) × (1 + 18% GST)</p>
+          <button class="cta-btn" style="margin-top: 15px; padding: 10px 20px;">Convert</button>
+        `
+      },
+      rentBuy: {
+        title: 'Rent or Buy?',
+        content: `
+          <h3>Long-term Net Worth Comparison</h3>
+          <p>Compare buying property on EMI vs. renting and investing the surplus</p>
+          <p>Key factors: property price, down payment, EMI vs rent, appreciation, rent inflation, investment return</p>
+          <p>Break-even analysis: After how many years buying becomes better than renting?</p>
+          <button class="cta-btn" style="margin-top: 15px; padding: 10px 20px;">Compare</button>
+        `
+      },
+      savedPlans: {
+        title: 'Saved Plans',
+        content: `
+          <h3>Offline Calculation Workspace</h3>
+          <p>Save calculator results with names and descriptions</p>
+          <p>Revisit past scenarios and compare multiple scenarios side-by-side</p>
+          <p>Export/import plans for sharing with friends or advisors</p>
+          <button class="cta-btn" style="margin-top: 15px; padding: 10px 20px;">Manage Plans</button>
+        `
+      }
+    };
+
+    // Open calculator in modal
+    window.showCalc = function(key) {
+      const calc = calculators[key];
+      if (calc) {
+        modalTitle.textContent = calc.title;
+        calcContent.innerHTML = calc.content;
+        modal.style.display = 'block';
+      }
+    };
+
+    // Close modal
+    closeBtn.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    // Initialize charts for demo
+    setTimeout(() => {
+      const ctx = document.createElement('canvas');
+      ctx.width = 400;
+      ctx.height = 200;
+      document.body.appendChild(ctx);
+
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+          datasets: [{
+            label: 'Portfolio Growth',
+            data: [10000, 11000, 12500, 14000, 16000, 18000],
+            borderColor: 'var(--accent)',
+            backgroundColor: 'rgba(0, 212, 170, 0.1)',
+            tension: 0.4
+          }]
+        },
+        options: {
+          animation: { duration: 0 },
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { display: false }
+          }
+        }
+      });
+    }, 500);
+  </script>
+</body>
+</html>
