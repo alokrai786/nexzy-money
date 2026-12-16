@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import CalculatorWrapper, { type CalculatorId } from "@/components/CalculatorCard";
 import { AdSlot } from "@/components/AdSlot";
+import { CreditCardIntelligence } from "@/components/CreditCardIntelligence";
 import {
   DIRECTORY_TOOLS,
   FINTECH_CATEGORIES,
@@ -545,85 +546,22 @@ export default function HomePage() {
       {/* F. CREDIT CARD INTELLIGENCE */}
       <section id="credit-cards" className="border-y border-[#E6EAF0] bg-white py-14">
         <div className="container">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#246BFD]">
-                CREDIT CARD INTELLIGENCE
-              </div>
-              <h2 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#101C35]">
-                Compare Indian Credit Card Categories Objectively
-              </h2>
-              <p className="mt-2 text-base text-[#64748B] leading-7">
-                Evaluate joining fees, annual fee waiver thresholds, cashback vs reward point value, and eligibility criteria before applying—with zero sponsored bias.
-              </p>
+          <div className="max-w-3xl mb-8">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#246BFD]">
+              CREDIT CARD INTELLIGENCE • INDIA
             </div>
-
-            <div className="flex flex-wrap gap-2">
-              {["All", "Cashback", "Reward", "Travel", "Lifetime Free"].map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => setCardFilter(f)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                    cardFilter === f
-                      ? "bg-[#101C35] text-white"
-                      : "bg-[#F5F7FB] text-[#17243B] border border-[#E6EAF0] hover:border-slate-300"
-                  }`}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
+            <h2 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#101C35]">
+              Compare Popular Indian Credit Cards by Real Net Value
+            </h2>
+            <p className="mt-2 text-base text-[#64748B] leading-7">
+              Enter your monthly online and offline spends to calculate net annual rewards after joining/annual fees and fee-waiver thresholds.
+            </p>
           </div>
 
-          <div className="mt-8 grid md:grid-cols-2 gap-6">
-            {filteredCards.map((card) => (
-              <div key={card.segment} className="rounded-2xl border border-[#E6EAF0] bg-[#F5F7FB]/60 p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <span className="inline-block rounded-lg bg-[#246BFD]/10 px-2.5 py-1 text-xs font-bold text-[#246BFD]">
-                      {card.badge}
-                    </span>
-                    <h3 className="mt-2 text-xl font-bold text-[#101C35]">{card.segment}</h3>
-                    <p className="mt-1 text-xs text-[#64748B]">Ideal for: {card.idealFor}</p>
-                  </div>
-                </div>
-
-                <dl className="mt-5 grid sm:grid-cols-2 gap-3 text-xs">
-                  <div className="rounded-xl border border-[#E6EAF0] bg-white p-3">
-                    <dt className="text-[#64748B] font-medium">Typical Joining Fee</dt>
-                    <dd className="mt-1 font-bold text-[#101C35] tabular-nums">{card.typicalJoiningFee}</dd>
-                  </div>
-                  <div className="rounded-xl border border-[#E6EAF0] bg-white p-3">
-                    <dt className="text-[#64748B] font-medium">Typical Annual Fee</dt>
-                    <dd className="mt-1 font-bold text-[#101C35] tabular-nums">{card.typicalAnnualFee}</dd>
-                  </div>
-                  <div className="rounded-xl border border-[#E6EAF0] bg-white p-3 sm:col-span-2">
-                    <dt className="text-[#64748B] font-medium">Rewards &amp; Cashback Structure</dt>
-                    <dd className="mt-1 font-semibold text-[#17243B]">{card.rewardStructure}</dd>
-                  </div>
-                  <div className="rounded-xl border border-[#E6EAF0] bg-white p-3 sm:col-span-2">
-                    <dt className="text-[#64748B] font-medium">Core Benefits &amp; Eligibility</dt>
-                    <dd className="mt-1 text-[#17243B] leading-5">
-                      {card.keyBenefits}. <span className="text-[#64748B]">Eligibility: {card.eligibility}.</span>
-                    </dd>
-                  </div>
-                </dl>
-
-                <div className="mt-4 flex items-center justify-between text-xs">
-                  <Link href="/debt-payoff-calculator" className="font-bold text-[#246BFD] hover:underline">
-                    Calculate Credit Card Payoff →
-                  </Link>
-                  <Link href="/emi-reminder" className="font-semibold text-[#64748B] hover:text-[#101C35]">
-                    Set Bill Due Reminder
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+          <CreditCardIntelligence />
 
           <p className="mt-5 text-xs text-[#64748B]">
-            Note: Fee structures and eligibility ranges reflect typical Indian banking tiers for educational comparison. Always verify the latest Most Important Terms &amp; Conditions (MITC) directly on the issuing bank’s website before applying.
+            Disclaimer: Reward rates, fee waiver milestones, and eligibility criteria reflect standard published Indian bank card terms for educational comparison. Verify latest Most Important Terms &amp; Conditions (MITC) on the issuing bank’s official portal before applying.
           </p>
         </div>
       </section>

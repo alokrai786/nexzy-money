@@ -1130,7 +1130,7 @@ function SelectControl({ field, value, onChange }: SelectControlProps) {
               onClick={() => onChange(option.value)}
               className={`rounded-lg border px-3 py-1.5 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-400 ${
                 active
-                  ? 'border-neon-400/70 bg-[#246BFD] text-[#101C35]/20 text-neon-200 shadow-glow'
+                  ? 'border-neon-400/70 bg-[#246BFD] text-white/20 text-neon-200 shadow-glow'
                   : 'border-[#E6EAF0] bg-[#F5F7FB]/50 text-[#64748B] hover:border-white/25'
               }`}
             >
@@ -1153,8 +1153,8 @@ const TONE_CLASS: Record<'default' | 'positive' | 'negative' | 'accent', string>
 function GrowthChart({ chart }: { chart: NonNullable<Result['chart']> }) {
   const uid = useId().replace(/:/g, '');
   return (
-    <div className="h-64 w-full">
-      <ResponsiveContainer width="100%" height="100%">
+    <div style={{ width: "100%", height: 270 }} className="min-h-[270px] w-full">
+            <ResponsiveContainer width="100%" height={270}>
         <AreaChart data={chart.points} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
           <defs>
             <linearGradient id={`${uid}-value`} x1="0" y1="0" x2="0" y2="1">
@@ -1415,7 +1415,7 @@ return (
             type="button"
             onClick={() => setMode("donut")}
             className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-              mode === "donut" ? "bg-[#246BFD] text-[#101C35] text-slate-950 font-semibold" : "text-[#64748B] hover:text-[#101C35]"
+              mode === "donut" ? "bg-[#246BFD] text-white text-slate-950 font-semibold" : "text-[#64748B] hover:text-[#101C35]"
             }`}
           >
             Donut
@@ -1426,7 +1426,7 @@ return (
             type="button"
             onClick={() => setMode("pie")}
             className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-              mode === "pie" ? "bg-[#246BFD] text-[#101C35] text-slate-950 font-semibold" : "text-[#64748B] hover:text-[#101C35]"
+              mode === "pie" ? "bg-[#246BFD] text-white text-slate-950 font-semibold" : "text-[#64748B] hover:text-[#101C35]"
             }`}
           >
             Pie
@@ -1436,7 +1436,7 @@ return (
           type="button"
           onClick={() => setMode("bar")}
           className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-            mode === "bar" ? "bg-[#246BFD] text-[#101C35] text-slate-950 font-semibold" : "text-[#64748B] hover:text-[#101C35]"
+            mode === "bar" ? "bg-[#246BFD] text-white text-slate-950 font-semibold" : "text-[#64748B] hover:text-[#101C35]"
           }`}
         >
           Bar Graph
@@ -1446,7 +1446,7 @@ return (
             type="button"
             onClick={() => setMode("area")}
             className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-              mode === "area" ? "bg-[#246BFD] text-[#101C35] text-slate-950 font-semibold" : "text-[#64748B] hover:text-[#101C35]"
+              mode === "area" ? "bg-[#246BFD] text-white text-slate-950 font-semibold" : "text-[#64748B] hover:text-[#101C35]"
             }`}
           >
             Growth Curve
@@ -1457,8 +1457,8 @@ return (
 
     {(mode === "donut" || mode === "pie") && hasBreakdown && (
       <div className="grid items-center gap-4 md:grid-cols-2">
-        <div className="h-64 w-full">
-          <ResponsiveContainer width="100%" height="100%">
+        <div style={{ width: "100%", height: 270 }} className="min-h-[270px] w-full">
+            <ResponsiveContainer width="100%" height={270}>
             <PieChart>
               <Pie
                 data={breakdown}
@@ -1507,8 +1507,8 @@ return (
     )}
 
     {mode === "bar" && (
-      <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
+      <div style={{ width: "100%", height: 270 }} className="min-h-[270px] w-full">
+            <ResponsiveContainer width="100%" height={270}>
           {hasSeries ? (
             <BarChart data={barSeriesData} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#E6EAF0" />

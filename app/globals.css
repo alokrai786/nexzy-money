@@ -16,10 +16,10 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body {
+html, body {
   margin: 0;
-  background: #F5F7FB;
-  color: #17243B;
+  background-color: #F5F7FB !important;
+  color: #17243B !important;
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -32,10 +32,10 @@ button, input, select { font: inherit; }
 
 .container { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
 .card {
-  background: #FFFFFF;
-  border: 1px solid #E6EAF0;
-  border-radius: 16px;
-  box-shadow: 0 1px 3px rgba(16, 28, 53, 0.04), 0 8px 24px rgba(16, 28, 53, 0.04);
+  background-color: #FFFFFF !important;
+  border: 1px solid #E6EAF0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 12px rgba(16, 28, 53, 0.05) !important;
 }
 .btn {
   display: inline-flex;
@@ -49,10 +49,10 @@ button, input, select { font: inherit; }
   cursor: pointer;
   border: 1px solid transparent;
 }
-.btn-primary { background: #246BFD; color: #FFFFFF; }
-.btn-primary:hover { background: #1b58d9; }
-.btn-secondary { background: #FFFFFF; color: #17243B; border-color: #E6EAF0; }
-.btn-secondary:hover { border-color: #cbd5e1; background: #f8fafc; }
+.btn-primary { background-color: #246BFD !important; color: #FFFFFF !important; }
+.btn-primary:hover { background-color: #1b58d9 !important; }
+.btn-secondary { background-color: #FFFFFF !important; color: #17243B !important; border-color: #E6EAF0 !important; }
+.btn-secondary:hover { border-color: #cbd5e1 !important; background-color: #f8fafc !important; }
 .input {
   width: 100%;
   border: 1px solid #E6EAF0;
@@ -62,7 +62,7 @@ button, input, select { font: inherit; }
   background: #FFFFFF;
   color: #17243B;
 }
-.input:focus { border-color: #246BFD; box-shadow: 0 0 0 3px rgba(36, 107, 253, 0.12); }
+.input:focus { border-color: #246BFD; box-shadow: 0 0 0 3px rgba(36, 107, 253, 0.14); }
 .label { display: block; font-size: 13px; font-weight: 600; color: #17243B; margin-bottom: 6px; }
 .muted { color: #64748B; }
 .tabular-nums { font-variant-numeric: tabular-nums; }
