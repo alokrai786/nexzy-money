@@ -11,7 +11,9 @@ export function Header() {
           <Link href="/#tools">Calculators</Link>
           <Link href="/job-offer-comparison">Job Offer</Link>
           <Link href="/financial-health">Financial Health</Link>
-          <Link href="/blog">Guides</Link>
+          <Link href="/emi-reminder">EMI Reminder</Link>
+        <Link href="/saved-plans">Saved Plans</Link>
+        <Link href="/blog">Guides</Link>
         </nav>
         <Link href="/#tools" className="btn btn-primary text-sm">Explore Tools</Link>
       </div>

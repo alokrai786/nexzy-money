@@ -26,6 +26,8 @@ const standaloneTools = [
   ['/gst-calculator', 'GST Calculator', 'Calculate GST inclusive and exclusive amounts instantly.', '🧮'],
   ['/job-offer-comparison', 'Job Offer Comparison', 'Compare two job offers beyond headline CTC.', '⭐'],
   ['/financial-health', 'Financial Health Score', 'Understand your financial health using transparent metrics.', '❤️'],
+['/emi-reminder', 'EMI & SIP Reminder', 'Track monthly EMI & SIP due dates and export calendar (.ics) alerts.', '🔔'],
+['/saved-plans', 'Saved Financial Plans', 'Bookmark and track progress toward your personal wealth milestones.', '🎯'],
 ] as const;
 
 export default function Home() {
