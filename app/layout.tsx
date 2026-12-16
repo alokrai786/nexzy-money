@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
@@ -30,7 +31,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${inter.variable} ${jakarta.variable}`}>
       <body className="min-h-screen flex flex-col bg-[#F5F7FB] text-[#17243B]">
-        <InputSanitizer />
+        {process.env.NEXT_PUBLIC_GA_ID && (
+        <>
+          <Script
+            src={`https://googletagmanager.com{process.env.NEXT_PUBLIC_GA_ID}`}
+            strategy="afterInteractive"
+          />
+          <Script id="google-analytics" strategy="afterInteractive">
+            {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', { page_path: window.location.pathname });`}
+          </Script>
+        </>
+      )}
+      <InputSanitizer />
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />
