@@ -1,15 +1,22 @@
 'use client';
 
+
 import { useId, useMemo, useState } from 'react';
 import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+Area,
+AreaChart,
+Bar,
+BarChart,
+CartesianGrid,
+Cell,
+Legend,
+Pie,
+PieChart,
+ResponsiveContainer,
+Tooltip,
+XAxis,
+YAxis,
+} from "recharts";
 
 /* -------------------------------------------------------------------------- */
 /*                                    Types                                   */
@@ -1309,24 +1316,7 @@ function CalculatorBody({ def }: { def: CalculatorDef }) {
             )}
           </div>
 
-          {result.chart && result.chart.points.length > 0 && (
-            <div className="glass-card p-6">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-sm font-medium text-white">Year-by-year growth</h3>
-                <div className="flex gap-4 text-xs text-slate-400">
-                  <span className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-slate-400" />
-                    {result.chart.baseLabel}
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-neon-400" />
-                    {result.chart.valueLabel}
-                  </span>
-                </div>
-              </div>
-              <GrowthChart chart={result.chart} />
-            </div>
-          )}
+          <SmartInteractiveCharts def={def} result={result} />
 
           <p className="px-1 text-xs leading-relaxed text-slate-500">
             {result.note ? `${result.note} ` : ''}
@@ -1336,6 +1326,381 @@ function CalculatorBody({ def }: { def: CalculatorDef }) {
       </div>
     </section>
   );
+}
+
+
+/* -------------------------------------------------------------------------- */
+/*              Interactive Donut, Pie, Bar & Share/PDF Engine                */
+/* -------------------------------------------------------------------------- */
+
+const CHART_COLORS = ["#38bdf8", "#34d399", "#fbbf24", "#f472b6", "#a78bfa", "#fb7185"];
+
+function parseNumericStat(val: string): number | null {
+if (!val || /%|yrs|year|month|slab|limit|exempt|regime|score/i.test(val) && !/₹/.test(val)) return null;
+const cleaned = val.replace(/[₹,\s]/g, "");
+const crMatch = cleaned.match(/^(-?[\d.]+)Cr$/i);
+if (crMatch) return Math.abs(parseFloat(crMatch[1])) * 1e7;
+const lMatch = cleaned.match(/^(-?[\d.]+)L$/i);
+if (lMatch) return Math.abs(parseFloat(lMatch[1])) * 1e5;
+const num = parseFloat(cleaned.replace(/[^0-9.-]/g, ""));
+return Number.isFinite(num) && num > 0 ? Math.abs(num) : null;
+}
+
+function getBreakdownItems(result: Result): { name: string; value: number }[] {
+if (result.split && result.split.length >= 2) {
+  return result.split
+    .filter((p) => p.value > 0)
+    .map((p) => ({ name: p.label, value: Math.round(p.value) }));
+}
+const items: { name: string; value: number }[] = [];
+for (const s of result.stats) {
+  const n = parseNumericStat(s.value);
+  if (n !== null && n > 0 && !/total|maturity|corpus|future|final|target/i.test(s.label)) {
+    items.push({ name: s.label, value: Math.round(n) });
+  }
+}
+if (items.length >= 2) return items;
+if (result.chart && result.chart.points.length > 0) {
+  const last = result.chart.points[result.chart.points.length - 1];
+  const gain = Math.max(0, last.value - last.base);
+  if (last.base > 0 && gain > 0) {
+    return [
+      { name: result.chart.baseLabel, value: Math.round(last.base) },
+      { name: result.chart.valueLabel.replace(/Corpus|Value/i, "Returns").trim() || "Returns", value: Math.round(gain) },
+    ];
+  }
+}
+return [];
+}
+
+function getDefaultChartMode(def: CalculatorDef, hasSeries: boolean, hasBreakdown: boolean): "donut" | "pie" | "bar" | "area" {
+if (def.category === "Borrow") return hasBreakdown ? "donut" : hasSeries ? "bar" : "donut";
+if (def.category === "Tax & pay") return hasBreakdown ? "pie" : "bar";
+if (def.category === "Plan") return hasSeries ? "bar" : "donut";
+if (hasSeries) return "area";
+return hasBreakdown ? "donut" : "bar";
+}
+
+function SmartInteractiveCharts({ def, result }: { def: CalculatorDef; result: Result }) {
+const breakdown = useMemo(() => getBreakdownItems(result), [result]);
+const hasSeries = Boolean(result.chart && result.chart.points.length > 0);
+const hasBreakdown = breakdown.length >= 2;
+
+const defaultMode = useMemo(
+  () => getDefaultChartMode(def, hasSeries, hasBreakdown),
+  [def, hasSeries, hasBreakdown]
+);
+const [mode, setMode] = useState<"donut" | "pie" | "bar" | "area">(defaultMode);
+
+if (!hasSeries && !hasBreakdown) return null;
+
+const barSeriesData = hasSeries
+  ? result.chart!.points.map((pt) => ({
+      name: pt.x,
+      [result.chart!.baseLabel]: Math.round(pt.base),
+      [result.chart!.valueLabel]: Math.round(pt.value),
+    }))
+  : breakdown;
+
+return (
+  <div className="glass-card p-6">
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h3 className="text-sm font-semibold text-white">Interactive Visual Breakdown</h3>
+        <p className="text-xs text-slate-400">Switch between Donut, Pie, Bar, and Growth views</p>
+      </div>
+      <div className="flex flex-wrap gap-1.5 rounded-xl border border-white/10 bg-ink-950/60 p-1">
+        {hasBreakdown && (
+          <button
+            type="button"
+            onClick={() => setMode("donut")}
+            className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+              mode === "donut" ? "bg-neon-500 text-slate-950 font-semibold" : "text-slate-300 hover:text-white"
+            }`}
+          >
+            Donut
+          </button>
+        )}
+        {hasBreakdown && (
+          <button
+            type="button"
+            onClick={() => setMode("pie")}
+            className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+              mode === "pie" ? "bg-neon-500 text-slate-950 font-semibold" : "text-slate-300 hover:text-white"
+            }`}
+          >
+            Pie
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => setMode("bar")}
+          className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+            mode === "bar" ? "bg-neon-500 text-slate-950 font-semibold" : "text-slate-300 hover:text-white"
+          }`}
+        >
+          Bar Graph
+        </button>
+        {hasSeries && (
+          <button
+            type="button"
+            onClick={() => setMode("area")}
+            className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+              mode === "area" ? "bg-neon-500 text-slate-950 font-semibold" : "text-slate-300 hover:text-white"
+            }`}
+          >
+            Growth Curve
+          </button>
+        )}
+      </div>
+    </div>
+
+    {(mode === "donut" || mode === "pie") && hasBreakdown && (
+      <div className="grid items-center gap-4 md:grid-cols-2">
+        <div className="h-64 w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie
+                data={breakdown}
+                dataKey="value"
+                nameKey="name"
+                cx="50%"
+                cy="50%"
+                innerRadius={mode === "donut" ? 58 : 0}
+                outerRadius={92}
+                paddingAngle={mode === "donut" ? 3 : 1}
+              >
+                {breakdown.map((entry, idx) => (
+                  <Cell key={entry.name} fill={CHART_COLORS[idx % CHART_COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip
+                formatter={(v: number) => inr(v)}
+                contentStyle={{ backgroundColor: "#0f172a", borderColor: "rgba(255,255,255,0.12)", borderRadius: "12px", color: "#fff" }}
+              />
+              <Legend wrapperStyle={{ fontSize: "12px", color: "#cbd5e1" }} />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+        <div className="space-y-2.5">
+          {breakdown.map((item, idx) => {
+            const total = breakdown.reduce((acc, b) => acc + b.value, 0) || 1;
+            const pct = ((item.value / total) * 100).toFixed(1);
+            return (
+              <div key={item.name} className="flex items-center justify-between rounded-xl border border-white/5 bg-ink-950/40 px-3.5 py-2.5">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="h-3 w-3 rounded-full"
+                    style={{ backgroundColor: CHART_COLORS[idx % CHART_COLORS.length] }}
+                  />
+                  <span className="text-xs font-medium text-slate-300">{item.name}</span>
+                </div>
+                <div className="text-right">
+                  <div className="text-sm font-semibold text-white">{inr(item.value)}</div>
+                  <div className="text-[11px] text-slate-400">{pct}%</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    )}
+
+    {mode === "bar" && (
+      <div className="h-64 w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          {hasSeries ? (
+            <BarChart data={barSeriesData} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
+              <XAxis dataKey="name" tick={{ fill: "#94a3b8", fontSize: 11 }} />
+              <YAxis tickFormatter={axisInr} tick={{ fill: "#94a3b8", fontSize: 11 }} width={56} />
+              <Tooltip
+                formatter={(v: number) => inr(v)}
+                contentStyle={{ backgroundColor: "#0f172a", borderColor: "rgba(255,255,255,0.12)", borderRadius: "12px", color: "#fff" }}
+              />
+              <Legend wrapperStyle={{ fontSize: "12px" }} />
+              <Bar dataKey={result.chart!.baseLabel} fill="#64748b" radius={[4, 4, 0, 0]} />
+              <Bar dataKey={result.chart!.valueLabel} fill="#38bdf8" radius={[4, 4, 0, 0]} />
+            </BarChart>
+          ) : (
+            <BarChart data={breakdown} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
+              <XAxis dataKey="name" tick={{ fill: "#94a3b8", fontSize: 11 }} />
+              <YAxis tickFormatter={axisInr} tick={{ fill: "#94a3b8", fontSize: 11 }} width={56} />
+              <Tooltip
+                formatter={(v: number) => inr(v)}
+                contentStyle={{ backgroundColor: "#0f172a", borderColor: "rgba(255,255,255,0.12)", borderRadius: "12px", color: "#fff" }}
+              />
+              <Bar dataKey="value" radius={[6, 6, 0, 0]}>
+                {breakdown.map((entry, idx) => (
+                  <Cell key={entry.name} fill={CHART_COLORS[idx % CHART_COLORS.length]} />
+                ))}
+              </Bar>
+            </BarChart>
+          )}
+        </ResponsiveContainer>
+      </div>
+    )}
+
+    {mode === "area" && hasSeries && <GrowthChart chart={result.chart!} />}
+  </div>
+);
+}
+
+function ShareAndExportBar({ def, values, result }: { def: CalculatorDef; values: Values; result: Result }) {
+const [copied, setCopied] = useState(false);
+
+const buildSummaryText = () => {
+  const inputLines = def.fields.map((f) => {
+    const val = values[f.id];
+    if (f.kind === "select") {
+      const opt = f.options.find((o) => o.value === val);
+      return `• ${f.label}: ${opt ? opt.label : val}`;
+    }
+    if (f.format === "currency") return `• ${f.label}: ${inr(val)}`;
+    if (f.format === "percent") return `• ${f.label}: ${val}%`;
+    if (f.format === "years") return `• ${f.label}: ${val} yrs`;
+    return `• ${f.label}: ${val}`;
+  });
+
+  const statLines = result.stats.map((s) => `• ${s.label}: ${s.value}`);
+  return [
+    `📊 *${def.name} — Nexzy Money*`,
+    ``,
+    `*${result.headline.label}:* ${result.headline.display}`,
+    ``,
+    `*Key Breakdown:*`,
+    ...statLines,
+    ``,
+    `*Inputs Used:*`,
+    ...inputLines,
+    ``,
+    `Calculated on https://nexzy.online`,
+  ].join("\n");
+};
+
+const handleWhatsApp = () => {
+  const text = encodeURIComponent(buildSummaryText());
+  window.open(`https://wa.me{text}`, "_blank", "noopener,noreferrer");
+};
+
+const handleEmail = () => {
+  const subject = encodeURIComponent(`${def.name} Report – ${result.headline.display} | Nexzy Money`);
+  const body = encodeURIComponent(buildSummaryText().replace(/\*/g, ""));
+  window.location.href = `mailto:?subject=${subject}&body=${body}`;
+};
+
+const handleDownloadPdf = () => {
+  const win = window.open("", "_blank", "width=850,height=700");
+  if (!win) {
+    window.print();
+    return;
+  }
+  const inputsHtml = def.fields
+    .map((f) => {
+      const val = values[f.id];
+      let formatted = String(val);
+      if (f.kind === "select") {
+        const opt = f.options.find((o) => o.value === val);
+        formatted = opt ? opt.label : String(val);
+      } else if (f.format === "currency") formatted = inr(val);
+      else if (f.format === "percent") formatted = `${val}%`;
+      else if (f.format === "years") formatted = `${val} yrs`;
+      return `<tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;color:#475569;">${f.label}</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;font-weight:600;text-align:right;">${formatted}</td></tr>`;
+    })
+    .join("");
+
+  const statsHtml = result.stats
+    .map(
+      (s) =>
+        `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+          <div style="font-size:12px;color:#64748b;">${s.label}</div>
+          <div style="font-size:18px;font-weight:700;color:#0f172a;margin-top:4px;">${s.value}</div>
+        </div>`
+    )
+    .join("");
+
+  win.document.write(`<!doctype html>
+<html>
+<head>
+<title>${def.name} Report - Nexzy Money</title>
+</head>
+<body style="font-family:system-ui,-apple-system,sans-serif;color:#0f172a;padding:36px;max-width:760px;margin:0 auto;">
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1d4ed8;padding-bottom:16px;">
+  <div>
+    <div style="font-size:12px;font-weight:700;color:#1d4ed8;letter-spacing:0.08em;">NEXZY MONEY • FINANCIAL REPORT</div>
+    <h1 style="margin:4px 0 0;font-size:26px;">${def.name}</h1>
+  </div>
+  <div style="text-align:right;font-size:12px;color:#64748b;">
+    <div>Generated: ${new Date().toLocaleDateString("en-IN")}</div>
+    <div>nexzy.online</div>
+  </div>
+</div>
+
+<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:22px;margin-top:24px;">
+  <div style="font-size:13px;color:#1e40af;font-weight:600;">${result.headline.label}</div>
+  <div style="font-size:36px;font-weight:800;color:#0f172a;margin-top:4px;">${result.headline.display}</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;">
+  ${statsHtml}
+</div>
+
+<h3 style="margin-top:28px;font-size:15px;color:#334155;">Inputs Summary</h3>
+<table style="width:100%;border-collapse:collapse;font-size:14px;">
+  ${inputsHtml}
+</table>
+
+<p style="margin-top:28px;font-size:11px;color:#64748b;line-height:1.6;">
+  ${result.note ? result.note + " " : ""}Disclaimer: Estimates generated on Nexzy Money are for educational and planning purposes only and do not constitute certified financial or tax advice.
+</p>
+<script>window.onload = function() { window.print(); };</script>
+</body>
+</html>`);
+  win.document.close();
+};
+
+const handleCopy = async () => {
+  try {
+    await navigator.clipboard.writeText(buildSummaryText().replace(/\*/g, ""));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  } catch {}
+};
+
+return (
+  <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
+    <span className="mr-1 text-xs font-medium text-slate-400">Share / Export:</span>
+    <button
+      type="button"
+      onClick={handleWhatsApp}
+      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/20 px-3 py-1.5 text-xs font-semibold text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition"
+    >
+      WhatsApp
+    </button>
+    <button
+      type="button"
+      onClick={handleEmail}
+      className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500/20 px-3 py-1.5 text-xs font-semibold text-sky-300 border border-sky-500/30 hover:bg-sky-500/30 transition"
+    >
+      Email
+    </button>
+    <button
+      type="button"
+      onClick={handleDownloadPdf}
+      className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500/20 px-3 py-1.5 text-xs font-semibold text-amber-300 border border-amber-500/30 hover:bg-amber-500/30 transition"
+    >
+      PDF Report
+    </button>
+    <button
+      type="button"
+      onClick={handleCopy}
+      className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/20 transition"
+    >
+      {copied ? "Copied!" : "Copy Summary"}
+    </button>
+  </div>
+);
 }
 
 interface CalculatorWrapperProps {
