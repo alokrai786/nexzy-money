@@ -333,7 +333,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         split: [
           { label: 'Invested', value: g.invested, className: 'bg-slate-400' },
-          { label: 'Returns', value: gains, className: 'bg-neon-400' },
+          { label: 'Returns', value: gains, className: 'bg-[#16A47B]' },
         ],
         chart: { baseLabel: 'Invested', valueLabel: 'Value', points: g.points },
       };
@@ -363,7 +363,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         split: [
           { label: 'Invested', value: g.invested, className: 'bg-slate-400' },
-          { label: 'Returns', value: gains, className: 'bg-neon-400' },
+          { label: 'Returns', value: gains, className: 'bg-[#16A47B]' },
         ],
         chart: { baseLabel: 'Invested', valueLabel: 'Value', points: g.points },
       };
@@ -391,7 +391,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         split: [
           { label: 'Invested', value: v.principal, className: 'bg-slate-400' },
-          { label: 'Returns', value: value - v.principal, className: 'bg-neon-400' },
+          { label: 'Returns', value: value - v.principal, className: 'bg-[#16A47B]' },
         ],
         chart: { baseLabel: 'Invested', valueLabel: 'Value', points },
       };
@@ -500,7 +500,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         split: [
           { label: 'Deposited', value: invested, className: 'bg-slate-400' },
-          { label: 'Interest', value: balance - invested, className: 'bg-neon-400' },
+          { label: 'Interest', value: balance - invested, className: 'bg-[#16A47B]' },
         ],
         chart: { baseLabel: 'Deposited', valueLabel: 'Balance', points },
         note: 'Assumes the full yearly deposit is made before the 5th of April each year. The PPF rate is revised quarterly by the government.',
@@ -530,7 +530,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         split: [
           { label: 'Deposit', value: v.principal, className: 'bg-slate-400' },
-          { label: 'Interest', value: value - v.principal, className: 'bg-neon-400' },
+          { label: 'Interest', value: value - v.principal, className: 'bg-[#16A47B]' },
         ],
         chart: { baseLabel: 'Deposit', valueLabel: 'Value', points },
         note: 'Interest is taxable at your slab rate.',
@@ -567,7 +567,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         split: [
           { label: 'Deposited', value: invested, className: 'bg-slate-400' },
-          { label: 'Interest', value: value - invested, className: 'bg-neon-400' },
+          { label: 'Interest', value: value - invested, className: 'bg-[#16A47B]' },
         ],
         chart: { baseLabel: 'Deposited', valueLabel: 'Value', points },
       };
@@ -612,7 +612,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         split: [
           { label: 'Contributions', value: invested, className: 'bg-slate-400' },
-          { label: 'Interest', value: balance - invested, className: 'bg-neon-400' },
+          { label: 'Interest', value: balance - invested, className: 'bg-[#16A47B]' },
         ],
         chart: { baseLabel: 'Contributions', valueLabel: 'Balance', points },
         note: 'Employee 12% of basic; employer 12% minus the EPS share (8.33%, capped at ₹1,250 a month). Interest accrues monthly and is credited yearly.',
@@ -646,7 +646,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         split: [
           { label: 'Invested', value: g.invested, className: 'bg-slate-400' },
-          { label: 'Returns', value: g.balance - g.invested, className: 'bg-neon-400' },
+          { label: 'Returns', value: g.balance - g.invested, className: 'bg-[#16A47B]' },
         ],
         chart: { baseLabel: 'Invested', valueLabel: 'Corpus', points: g.points },
         note: 'At least 40% of the corpus must be used to buy an annuity.',
@@ -674,7 +674,7 @@ export const CALCULATORS: CalculatorDef[] = [
           stat('Total payable', inr(total), 'accent'),
         ],
         split: [
-          { label: 'Principal', value: v.principal, className: 'bg-neon-400' },
+          { label: 'Principal', value: v.principal, className: 'bg-[#16A47B]' },
           { label: 'Interest', value: a.interest, className: 'bg-rose-400' },
         ],
         chart: { baseLabel: 'Principal repaid', valueLabel: 'Outstanding balance', points: a.points },
@@ -710,7 +710,7 @@ export const CALCULATORS: CalculatorDef[] = [
             : []),
         ],
         split: [
-          { label: 'Principal', value: v.principal, className: 'bg-neon-400' },
+          { label: 'Principal', value: v.principal, className: 'bg-[#16A47B]' },
           { label: 'Interest', value: a.interest, className: 'bg-rose-400' },
         ],
         chart: { baseLabel: 'Principal repaid', valueLabel: 'Outstanding balance', points: a.points },
@@ -747,7 +747,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         split: [
           { label: 'Principal', value: v.principal, className: 'bg-slate-400' },
-          { label: 'Interest', value: interest, className: 'bg-neon-400' },
+          { label: 'Interest', value: interest, className: 'bg-[#16A47B]' },
         ],
         chart: { baseLabel: 'Principal', valueLabel: 'Total', points },
       };
@@ -777,7 +777,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         split: [
           { label: 'Principal', value: v.principal, className: 'bg-slate-400' },
-          { label: 'Interest', value: value - v.principal, className: 'bg-neon-400' },
+          { label: 'Interest', value: value - v.principal, className: 'bg-[#16A47B]' },
         ],
         chart: { baseLabel: 'Principal', valueLabel: 'Total', points },
       };
@@ -877,7 +877,7 @@ export const CALCULATORS: CalculatorDef[] = [
           stat('Monthly take-home', inr((v.income - tax) / 12), 'positive'),
         ],
         split: [
-          { label: 'Take-home', value: v.income - tax, className: 'bg-neon-400' },
+          { label: 'Take-home', value: v.income - tax, className: 'bg-[#16A47B]' },
           { label: 'Tax', value: tax, className: 'bg-rose-400' },
         ],
         note: 'New regime slabs for FY 2025-26, 4% cess, rebate up to ₹12 lakh taxable income. Surcharge is not included, so check the latest Finance Act for exact figures.',
@@ -928,7 +928,7 @@ export const CALCULATORS: CalculatorDef[] = [
         ],
         split: [
           { label: 'Net price', value: net, className: 'bg-slate-400' },
-          { label: 'GST', value: gst, className: 'bg-neon-400' },
+          { label: 'GST', value: gst, className: 'bg-[#16A47B]' },
         ],
         note: 'For inter-state supplies the full amount is charged as IGST.',
       };
@@ -1039,8 +1039,8 @@ const snapToStep = (n: number, field: SliderField): number => {
 };
 
 const RANGE_THUMB =
-  '[&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-ink-950 [&::-webkit-slider-thumb]:bg-neon-400 [&::-webkit-slider-thumb]:shadow-glow ' +
-  '[&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-ink-950 [&::-moz-range-thumb]:bg-neon-400';
+  '[&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-ink-950 [&::-webkit-slider-thumb]:bg-[#16A47B] [&::-webkit-slider-thumb]:shadow-glow ' +
+  '[&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-ink-950 [&::-moz-range-thumb]:bg-[#16A47B]';
 
 interface SliderControlProps {
   field: SliderField;
@@ -1063,11 +1063,11 @@ function SliderControl({ field, value, onChange }: SliderControlProps) {
   return (
     <div>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <label htmlFor={inputId} className="text-sm text-slate-300">
+        <label htmlFor={inputId} className="text-sm text-[#64748B]">
           {field.label}
         </label>
-        <div className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-ink-950/60 px-2.5 py-1 focus-within:border-neon-400/70">
-          {field.format === 'currency' && <span className="text-sm text-slate-400">₹</span>}
+        <div className="flex items-center gap-1.5 rounded-lg border border-[#E6EAF0] bg-[#F5F7FB] px-2.5 py-1 focus-within:border-neon-400/70">
+          {field.format === 'currency' && <span className="text-sm text-[#64748B]">₹</span>}
           <input
             inputMode="decimal"
             aria-label={`${field.label} value`}
@@ -1079,10 +1079,10 @@ function SliderControl({ field, value, onChange }: SliderControlProps) {
               if (e.key === 'Enter') e.currentTarget.blur();
               if (e.key === 'Escape') setDraft(null);
             }}
-            className="w-24 bg-transparent text-right text-sm font-medium text-white outline-none"
+            className="w-24 bg-transparent text-right text-sm font-medium text-[#101C35] outline-none"
           />
-          {field.format === 'percent' && <span className="text-sm text-slate-400">%</span>}
-          {field.format === 'years' && <span className="text-sm text-slate-400">yrs</span>}
+          {field.format === 'percent' && <span className="text-sm text-[#64748B]">%</span>}
+          {field.format === 'years' && <span className="text-sm text-[#64748B]">yrs</span>}
         </div>
       </div>
       <input
@@ -1115,7 +1115,7 @@ interface SelectControlProps {
 function SelectControl({ field, value, onChange }: SelectControlProps) {
   return (
     <div>
-      <p className="mb-3 text-sm text-slate-300" id={`${field.id}-label`}>
+      <p className="mb-3 text-sm text-[#64748B]" id={`${field.id}-label`}>
         {field.label}
       </p>
       <div role="radiogroup" aria-labelledby={`${field.id}-label`} className="flex flex-wrap gap-2">
@@ -1130,8 +1130,8 @@ function SelectControl({ field, value, onChange }: SelectControlProps) {
               onClick={() => onChange(option.value)}
               className={`rounded-lg border px-3 py-1.5 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-400 ${
                 active
-                  ? 'border-neon-400/70 bg-neon-500/20 text-neon-200 shadow-glow'
-                  : 'border-white/10 bg-ink-950/50 text-slate-300 hover:border-white/25'
+                  ? 'border-neon-400/70 bg-[#246BFD] text-[#101C35]/20 text-neon-200 shadow-glow'
+                  : 'border-[#E6EAF0] bg-[#F5F7FB]/50 text-[#64748B] hover:border-white/25'
               }`}
             >
               {option.label}
@@ -1143,11 +1143,11 @@ function SelectControl({ field, value, onChange }: SelectControlProps) {
   );
 }
 
-const TONE_CLASS: Record<NonNullable<Stat['tone']> | 'default', string> = {
-  default: 'text-white',
-  positive: 'text-neon-300',
-  negative: 'text-rose-300',
-  accent: 'text-sky-300',
+const TONE_CLASS: Record<'default' | 'positive' | 'negative' | 'accent', string> = {
+  default: 'text-[#101C35]',
+  positive: 'text-[#16A47B]',
+  negative: 'text-rose-600',
+  accent: 'text-[#246BFD]',
 };
 
 function GrowthChart({ chart }: { chart: NonNullable<Result['chart']> }) {
@@ -1212,7 +1212,7 @@ function SplitBar({ parts }: { parts: SplitPart[] }) {
   if (total <= 0) return null;
   return (
     <div>
-      <div className="flex h-3 w-full overflow-hidden rounded-full bg-white/10">
+      <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#F5F7FB]">
         {parts.map((p) => (
           <div
             key={p.label}
@@ -1221,7 +1221,7 @@ function SplitBar({ parts }: { parts: SplitPart[] }) {
           />
         ))}
       </div>
-      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-400">
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-[#64748B]">
         {parts.map((p) => (
           <span key={p.label} className="flex items-center gap-2">
             <span className={`h-2 w-2 rounded-full ${p.className}`} />
@@ -1252,22 +1252,22 @@ function CalculatorBody({ def }: { def: CalculatorDef }) {
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm text-neon-300">{def.category}</p>
-          <h2 id="calculator-title" className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <h2 id="calculator-title" className="mt-1 text-2xl font-semibold tracking-tight text-[#101C35] sm:text-3xl">
             {def.name}
           </h2>
-          <p className="mt-1 max-w-xl text-sm text-slate-400">{def.description}</p>
+          <p className="mt-1 max-w-xl text-sm text-[#64748B]">{def.description}</p>
         </div>
         <button
           type="button"
           onClick={() => setValues(initialValues)}
-          className="rounded-lg border border-white/10 px-3 py-1.5 text-sm text-slate-300 transition-colors hover:border-white/25 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-400"
+          className="rounded-lg border border-[#E6EAF0] px-3 py-1.5 text-sm text-[#64748B] transition-colors hover:border-white/25 hover:text-[#101C35] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-400"
         >
           Reset inputs
         </button>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-5">
-        <div className="glass-card space-y-7 p-6 lg:col-span-2">
+        <div className="rounded-2xl border border-[#E6EAF0] bg-white shadow-card space-y-7 p-6 lg:col-span-2">
           {def.fields.map((field) =>
             field.kind === 'slider' ? (
               <SliderControl
@@ -1288,20 +1288,20 @@ function CalculatorBody({ def }: { def: CalculatorDef }) {
         </div>
 
         <div className="space-y-6 lg:col-span-3">
-          <div className="glass-card relative overflow-hidden p-6 shadow-glow-lg" aria-live="polite">
-            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-neon-500/25 blur-3xl" />
-            <p className="text-sm text-slate-300">{result.headline.label}</p>
-            <p className="mt-2 break-words text-4xl font-semibold tracking-tight text-neon-gradient sm:text-5xl">
+          <div className="rounded-2xl border border-[#E6EAF0] bg-white shadow-card relative overflow-hidden p-6 shadow-glow-lg" aria-live="polite">
+            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#246BFD]/10 blur-3xl" />
+            <p className="text-sm text-[#64748B]">{result.headline.label}</p>
+            <p className="mt-2 break-words text-4xl font-extrabold tracking-tight text-[#101C35] sm:text-5xl tabular-nums">
               {result.headline.display}
             </p>
             {result.headline.raw !== undefined && Math.abs(result.headline.raw) >= 1e5 && (
-              <p className="mt-1 text-sm text-slate-400">about {compactInr(result.headline.raw)}</p>
+              <p className="mt-1 text-sm text-[#64748B]">about {compactInr(result.headline.raw)}</p>
             )}
 
             <dl className="mt-6 grid gap-4 sm:grid-cols-3">
               {result.stats.map((s) => (
-                <div key={s.label} className="rounded-xl border border-white/5 bg-ink-950/40 p-3">
-                  <dt className="text-xs text-slate-400">{s.label}</dt>
+                <div key={s.label} className="rounded-xl border border-[#E6EAF0] bg-[#F5F7FB] p-3">
+                  <dt className="text-xs text-[#64748B]">{s.label}</dt>
                   <dd className={`mt-1 break-words text-base font-semibold ${TONE_CLASS[s.tone ?? 'default']}`}>
                     {s.value}
                   </dd>
@@ -1333,7 +1333,7 @@ function CalculatorBody({ def }: { def: CalculatorDef }) {
 /*              Interactive Donut, Pie, Bar & Share/PDF Engine                */
 /* -------------------------------------------------------------------------- */
 
-const CHART_COLORS = ["#38bdf8", "#34d399", "#fbbf24", "#f472b6", "#a78bfa", "#fb7185"];
+const CHART_COLORS = ["#246BFD", "#16A47B", "#101C35", "#f59e0b", "#6366f1", "#ec4899"];
 
 function parseNumericStat(val: string): number | null {
 if (!val || /%|yrs|year|month|slab|limit|exempt|regime|score/i.test(val) && !/₹/.test(val)) return null;
@@ -1403,19 +1403,19 @@ const barSeriesData = hasSeries
   : breakdown;
 
 return (
-  <div className="glass-card p-6">
+  <div className="rounded-2xl border border-[#E6EAF0] bg-white shadow-card p-6">
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h3 className="text-sm font-semibold text-white">Interactive Visual Breakdown</h3>
-        <p className="text-xs text-slate-400">Switch between Donut, Pie, Bar, and Growth views</p>
+        <h3 className="text-sm font-semibold text-[#101C35]">Interactive Visual Breakdown</h3>
+        <p className="text-xs text-[#64748B]">Switch between Donut, Pie, Bar, and Growth views</p>
       </div>
-      <div className="flex flex-wrap gap-1.5 rounded-xl border border-white/10 bg-ink-950/60 p-1">
+      <div className="flex flex-wrap gap-1.5 rounded-xl border border-[#E6EAF0] bg-[#F5F7FB] p-1">
         {hasBreakdown && (
           <button
             type="button"
             onClick={() => setMode("donut")}
             className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-              mode === "donut" ? "bg-neon-500 text-slate-950 font-semibold" : "text-slate-300 hover:text-white"
+              mode === "donut" ? "bg-[#246BFD] text-[#101C35] text-slate-950 font-semibold" : "text-[#64748B] hover:text-[#101C35]"
             }`}
           >
             Donut
@@ -1426,7 +1426,7 @@ return (
             type="button"
             onClick={() => setMode("pie")}
             className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-              mode === "pie" ? "bg-neon-500 text-slate-950 font-semibold" : "text-slate-300 hover:text-white"
+              mode === "pie" ? "bg-[#246BFD] text-[#101C35] text-slate-950 font-semibold" : "text-[#64748B] hover:text-[#101C35]"
             }`}
           >
             Pie
@@ -1436,7 +1436,7 @@ return (
           type="button"
           onClick={() => setMode("bar")}
           className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-            mode === "bar" ? "bg-neon-500 text-slate-950 font-semibold" : "text-slate-300 hover:text-white"
+            mode === "bar" ? "bg-[#246BFD] text-[#101C35] text-slate-950 font-semibold" : "text-[#64748B] hover:text-[#101C35]"
           }`}
         >
           Bar Graph
@@ -1446,7 +1446,7 @@ return (
             type="button"
             onClick={() => setMode("area")}
             className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-              mode === "area" ? "bg-neon-500 text-slate-950 font-semibold" : "text-slate-300 hover:text-white"
+              mode === "area" ? "bg-[#246BFD] text-[#101C35] text-slate-950 font-semibold" : "text-[#64748B] hover:text-[#101C35]"
             }`}
           >
             Growth Curve
@@ -1476,9 +1476,9 @@ return (
               </Pie>
               <Tooltip
                 formatter={(v: number) => inr(v)}
-                contentStyle={{ backgroundColor: "#0f172a", borderColor: "rgba(255,255,255,0.12)", borderRadius: "12px", color: "#fff" }}
+                contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E6EAF0", borderRadius: "12px", color: "#101C35" }}
               />
-              <Legend wrapperStyle={{ fontSize: "12px", color: "#cbd5e1" }} />
+              <Legend wrapperStyle={{ fontSize: "12px", color: "#17243B" }} />
             </PieChart>
           </ResponsiveContainer>
         </div>
@@ -1487,17 +1487,17 @@ return (
             const total = breakdown.reduce((acc, b) => acc + b.value, 0) || 1;
             const pct = ((item.value / total) * 100).toFixed(1);
             return (
-              <div key={item.name} className="flex items-center justify-between rounded-xl border border-white/5 bg-ink-950/40 px-3.5 py-2.5">
+              <div key={item.name} className="flex items-center justify-between rounded-xl border border-[#E6EAF0] bg-[#F5F7FB] px-3.5 py-2.5">
                 <div className="flex items-center gap-2.5">
                   <span
                     className="h-3 w-3 rounded-full"
                     style={{ backgroundColor: CHART_COLORS[idx % CHART_COLORS.length] }}
                   />
-                  <span className="text-xs font-medium text-slate-300">{item.name}</span>
+                  <span className="text-xs font-medium text-[#64748B]">{item.name}</span>
                 </div>
                 <div className="text-right">
-                  <div className="text-sm font-semibold text-white">{inr(item.value)}</div>
-                  <div className="text-[11px] text-slate-400">{pct}%</div>
+                  <div className="text-sm font-semibold text-[#101C35]">{inr(item.value)}</div>
+                  <div className="text-[11px] text-[#64748B]">{pct}%</div>
                 </div>
               </div>
             );
@@ -1511,12 +1511,12 @@ return (
         <ResponsiveContainer width="100%" height="100%">
           {hasSeries ? (
             <BarChart data={barSeriesData} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E6EAF0" />
               <XAxis dataKey="name" tick={{ fill: "#94a3b8", fontSize: 11 }} />
               <YAxis tickFormatter={axisInr} tick={{ fill: "#94a3b8", fontSize: 11 }} width={56} />
               <Tooltip
                 formatter={(v: number) => inr(v)}
-                contentStyle={{ backgroundColor: "#0f172a", borderColor: "rgba(255,255,255,0.12)", borderRadius: "12px", color: "#fff" }}
+                contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E6EAF0", borderRadius: "12px", color: "#101C35" }}
               />
               <Legend wrapperStyle={{ fontSize: "12px" }} />
               <Bar dataKey={result.chart!.baseLabel} fill="#64748b" radius={[4, 4, 0, 0]} />
@@ -1524,12 +1524,12 @@ return (
             </BarChart>
           ) : (
             <BarChart data={breakdown} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E6EAF0" />
               <XAxis dataKey="name" tick={{ fill: "#94a3b8", fontSize: 11 }} />
               <YAxis tickFormatter={axisInr} tick={{ fill: "#94a3b8", fontSize: 11 }} width={56} />
               <Tooltip
                 formatter={(v: number) => inr(v)}
-                contentStyle={{ backgroundColor: "#0f172a", borderColor: "rgba(255,255,255,0.12)", borderRadius: "12px", color: "#fff" }}
+                contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E6EAF0", borderRadius: "12px", color: "#101C35" }}
               />
               <Bar dataKey="value" radius={[6, 6, 0, 0]}>
                 {breakdown.map((entry, idx) => (
@@ -1669,33 +1669,33 @@ const handleCopy = async () => {
 };
 
 return (
-  <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
-    <span className="mr-1 text-xs font-medium text-slate-400">Share / Export:</span>
+  <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#E6EAF0] pt-4">
+    <span className="mr-1 text-xs font-medium text-[#64748B]">Share / Export:</span>
     <button
       type="button"
       onClick={handleWhatsApp}
-      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/20 px-3 py-1.5 text-xs font-semibold text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition"
+      className="inline-flex items-center gap-1.5 rounded-lg bg-[#16A47B]/10 px-3 py-1.5 text-xs font-semibold text-[#16A47B] border border-[#16A47B]/30 hover:bg-emerald-500/30 transition"
     >
       WhatsApp
     </button>
     <button
       type="button"
       onClick={handleEmail}
-      className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500/20 px-3 py-1.5 text-xs font-semibold text-sky-300 border border-sky-500/30 hover:bg-sky-500/30 transition"
+      className="inline-flex items-center gap-1.5 rounded-lg bg-[#246BFD]/10 px-3 py-1.5 text-xs font-semibold text-[#246BFD] border border-[#246BFD]/30 hover:bg-sky-500/30 transition"
     >
       Email
     </button>
     <button
       type="button"
       onClick={handleDownloadPdf}
-      className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500/20 px-3 py-1.5 text-xs font-semibold text-amber-300 border border-amber-500/30 hover:bg-amber-500/30 transition"
+      className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-[#101C35] border border-amber-500/30 hover:bg-amber-500/30 transition"
     >
       PDF Report
     </button>
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/20 transition"
+      className="inline-flex items-center gap-1.5 rounded-lg bg-[#F5F7FB] px-3 py-1.5 text-xs font-medium text-[#17243B] hover:bg-slate-200/70 transition"
     >
       {copied ? "Copied!" : "Copy Summary"}
     </button>
