@@ -53,7 +53,7 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
               <a href="#interactive-calculators" className="btn btn-primary">
-                Launch 26 Calculators
+                Launch 45+ Calculators
               </a>
               <Link href="/job-offer-comparison" className="btn btn-secondary">
                 Compare Job Offers
@@ -65,7 +65,7 @@ export default function Home() {
                 <div className="text-xs muted mt-1">Indian format</div>
               </div>
               <div className="card p-4">
-                <b>26+</b>
+                <b>45+</b>
                 <div className="text-xs muted mt-1">Interactive tools</div>
               </div>
               <div className="card p-4">
@@ -107,9 +107,9 @@ export default function Home() {
 
       <section id="interactive-calculators" className="container py-16">
         <div className="max-w-3xl">
-          <div className="text-blue-700 font-bold text-sm">INTERACTIVE SUITE • 26 CALCULATORS</div>
+          <div className="text-blue-700 font-bold text-sm">INTERACTIVE SUITE • 45+ CALCULATORS</div>
           <h2 className="text-3xl md:text-4xl font-black mt-2">
-            Explore All 26 Financial Calculators
+            Explore All 45+ Financial Calculators
           </h2>
           <p className="text-lg text-slate-600 mt-3">
             Filter by goal, pick any calculator below, and adjust sliders to see real-time Indian Rupee projections and charts.
