@@ -44,7 +44,16 @@ function NumberInput({
         min="0"
         value={value}
         disabled={disabled}
-        onChange={(e) => onChange(numberValue(e.target.value))}
+        onChange={(e) => {
+        const clean = numberValue(e.target.value);
+        e.currentTarget.value = String(clean);
+        onChange(clean);
+      }}
+      onBlur={(e) => {
+        const clean = numberValue(e.target.value);
+        e.currentTarget.value = String(clean);
+        onChange(clean);
+      }}
         className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
       />
 
