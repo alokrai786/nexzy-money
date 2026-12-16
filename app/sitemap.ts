@@ -58,7 +58,12 @@ const paths = [
   "privacy",
   "terms",
   "disclaimer",
-  "blog"
+  "blog",
+    "blog/how-to-reach-1-crore-with-step-up-sip",
+    "blog/old-vs-new-tax-regime-india-guide",
+    "blog/home-loan-prepayment-vs-sip-strategy",
+    "blog/sukanya-samriddhi-yojana-vs-ppf-girl-child",
+    "blog/fire-early-retirement-planning-india"
 ];
 return paths.map((p) => ({
   url: `https://nexzy.online{p}`,
