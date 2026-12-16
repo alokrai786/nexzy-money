@@ -16,7 +16,7 @@ const money = (value: number) =>
   }).format(Math.max(0, value));
 
 const numberValue = (value: string) => {
-  const parsed = Number(value);
+  const parsed = Math.round(Number(value));
   return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
 };
 
