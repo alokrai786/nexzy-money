@@ -6,7 +6,7 @@ interface AdSlotProps {
 }
 
 export function AdSlot({ slotId, label = "Advertisement", format = "horizontal", className = "" }: AdSlotProps) {
-  const pubId = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID;
+  const pubId = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "ca-pub-2556256127109861";
   if (!pubId) return null;
   const minHeight = format === "horizontal" ? "min-h-[90px]" : "min-h-[250px]";
 

@@ -25,6 +25,9 @@ export const metadata: Metadata = {
     siteName: "NexzyMoney",
     type: "website",
   },
+  other: {
+    "google-adsense-account": "ca-pub-2556256127109861",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -42,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </Script>
         </>
       )}
+      <Script async src="https://googlesyndication.com" crossOrigin="anonymous" strategy="afterInteractive" />
       <InputSanitizer />
         <Header />
         <div className="flex-1">{children}</div>
