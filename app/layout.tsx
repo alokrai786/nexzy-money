@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {(process.env.NEXT_PUBLIC_GA_ID || "G-9X9CPCV25Y") && (
         <>
           <Script
-            src={`https://www.https://googletagmanager.com${process.env.NEXT_PUBLIC_GA_ID || "G-9X9CPCV25Y"}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID || "G-9X9CPCV25Y"}`}
             strategy="afterInteractive"
           />
           <Script id="google-analytics" strategy="afterInteractive">
