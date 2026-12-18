@@ -34,14 +34,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${inter.variable} ${jakarta.variable}`}>
       <body className="min-h-screen flex flex-col bg-[#F5F7FB] text-[#17243B]">
-        {(process.env.NEXT_PUBLIC_GA_ID || "GTM-WHD9H2VJ") && (
+        {(process.env.NEXT_PUBLIC_GA_ID || "G-9X9CPCV25Y") && (
         <>
           <Script
-            src={`https://googletagmanager.com{(process.env.NEXT_PUBLIC_GA_ID || "GTM-WHD9H2VJ")}`}
+            src={`https://googletagmanager.com{(process.env.NEXT_PUBLIC_GA_ID || "G-9X9CPCV25Y")}`}
             strategy="afterInteractive"
           />
           <Script id="google-analytics" strategy="afterInteractive">
-            {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${(process.env.NEXT_PUBLIC_GA_ID || "GTM-WHD9H2VJ")}', { page_path: window.location.pathname });`}
+            {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${(process.env.NEXT_PUBLIC_GA_ID || "G-9X9CPCV25Y")}', { page_path: window.location.pathname });`}
           </Script>
         </>
       )}
