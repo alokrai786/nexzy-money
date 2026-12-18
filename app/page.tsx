@@ -86,6 +86,7 @@ export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<"all" | FintechCategorySlug>("all");
   const [activeCalcId, setActiveCalcId] = useState<CalculatorId>("sip");
   const [cardFilter, setCardFilter] = useState<string>("All");
+  const [showAllTools, setShowAllTools] = useState(false);
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -122,23 +123,23 @@ export default function HomePage() {
   return (
     <main>
       {/* B. HERO SECTION */}
-      <section className="border-b border-[#E6EAF0] bg-white">
+      <section className="border-b border-[#1E3A5F] bg-gradient-to-br from-[#081226] via-[#0F2342] to-[#0B3B32] text-white">
         <div className="container py-14 md:py-20 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E6EAF0] bg-[#F5F7FB] px-3.5 py-1.5 text-xs font-semibold text-[#101C35]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-200">
               <span className="h-2 w-2 rounded-full bg-[#16A47B]" />
               Built for India • ₹ INR Precision • 45 Financial Tools
             </div>
 
-            <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#101C35] leading-[1.08]">
+            <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
               Make smarter money moves.
             </h1>
 
-            <p className="mt-3 text-lg sm:text-xl font-bold text-[#246BFD]">
+            <p className="mt-3 text-lg sm:text-xl font-bold text-[#34d399]">
               Calculate. Compare. Optimize. Grow.
             </p>
 
-            <p className="mt-4 text-base sm:text-lg text-[#64748B] max-w-2xl leading-7">
+            <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl leading-7">
               Your smarter way to manage money. Explore 45 financial calculators, compare credit card structures, and make informed financial decisions with transparent Indian Rupee projections.
             </p>
 
@@ -147,7 +148,7 @@ export default function HomePage() {
               <label htmlFor="hero-tool-search" className="sr-only">
                 Search 45 financial calculators
               </label>
-              <div className="flex items-center rounded-2xl border border-[#E6EAF0] bg-[#F5F7FB] px-4 py-3 focus-within:border-[#246BFD] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#246BFD]/10 transition">
+              <div className="flex items-center rounded-2xl border border-white/20 bg-white px-4 py-3 shadow-lg focus-within:border-[#246BFD] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#246BFD]/10 transition">
                 <svg
                   className="h-5 w-5 text-[#64748B] shrink-0"
                   fill="none"
@@ -201,8 +202,8 @@ export default function HomePage() {
                 </div>
               )}
 
-              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
-                <span className="font-semibold text-[#17243B]">Popular:</span>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                <span className="font-semibold text-white">Popular:</span>
                 {[
                   { label: "SIP Calculator", href: "/sip-calculator" },
                   { label: "Income Tax FY 26-27", href: "/income-tax-calculator" },
@@ -213,7 +214,7 @@ export default function HomePage() {
                   <Link
                     key={tag.href}
                     href={tag.href}
-                    className="rounded-lg border border-[#E6EAF0] bg-white px-2.5 py-1 font-medium text-[#17243B] hover:border-[#246BFD] hover:text-[#246BFD] transition"
+                    className="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 font-medium text-slate-200 hover:border-[#34d399] hover:text-white transition"
                   >
                     {tag.label}
                   </Link>
@@ -233,7 +234,7 @@ export default function HomePage() {
 
           {/* RIGHT SNAPSHOT PANEL (Clean 2D Fintech Dashboard Card) */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-[#E6EAF0] bg-[#101C35] p-6 sm:p-7 text-white shadow-elevated">
+            <div className="rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-md p-6 sm:p-7 text-white shadow-2xl">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -312,6 +313,49 @@ export default function HomePage() {
       </div>
 
       {/* D. SIX FINANCIAL CATEGORIES */}
+      {/* INTERACTIVE CALCULATOR WORKBENCH */}
+      <section id="instant-workbench" className="container py-8">
+        <div className="card p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6EAF0] pb-5">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#16A47B]">
+                LIVE INTERACTIVE WORKBENCH
+              </div>
+              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#101C35]">
+                Test Any Calculator Instantly
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { id: "sip" as CalculatorId, label: "SIP" },
+                { id: "home-loan" as CalculatorId, label: "Home Loan EMI" },
+                { id: "income-tax" as CalculatorId, label: "Income Tax" },
+                { id: "ppf" as CalculatorId, label: "PPF" },
+                { id: "retirement" as CalculatorId, label: "Retirement" },
+                { id: "gst" as CalculatorId, label: "GST" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveCalcId(tab.id)}
+                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                    activeCalcId === tab.id
+                      ? "bg-[#246BFD] text-white"
+                      : "bg-[#F5F7FB] text-[#17243B] hover:bg-slate-200/70"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <CalculatorWrapper activeId={activeCalcId} />
+          </div>
+        </div>
+      </section>
+
       <section id="financial-tools" className="container py-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
@@ -411,12 +455,12 @@ export default function HomePage() {
               ))}
             </div>
             <div className="text-xs font-semibold text-[#64748B]">
-              Showing {filteredDirectory.length} of 45 tools
+              Showing {(!showAllTools && selectedCategory === "all" && !searchQuery.trim() ? Math.min(9, filteredDirectory.length) : filteredDirectory.length)} of {filteredDirectory.length} tools
             </div>
           </div>
 
           <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredDirectory.map((tool) => (
+            {(!showAllTools && selectedCategory === "all" && !searchQuery.trim() ? filteredDirectory.slice(0, 9) : filteredDirectory).map((tool) => (
               <div
                 key={tool.id}
                 className="card p-5 hover:border-[#246BFD]/50 transition flex flex-col justify-between"
@@ -454,49 +498,17 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* INTERACTIVE CALCULATOR WORKBENCH */}
-      <section id="instant-workbench" className="container py-8">
-        <div className="card p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6EAF0] pb-5">
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#16A47B]">
-                LIVE INTERACTIVE WORKBENCH
-              </div>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#101C35]">
-                Test Any Calculator Instantly
-              </h2>
+          {selectedCategory === "all" && !searchQuery.trim() && filteredDirectory.length > 9 && (
+            <div className="mt-8 text-center">
+              <button
+                type="button"
+                onClick={() => setShowAllTools((prev) => !prev)}
+                className="rounded-xl border border-[#246BFD] bg-white px-6 py-3 text-sm font-bold text-[#246BFD] hover:bg-[#246BFD] hover:text-white transition"
+              >
+                {showAllTools ? "Show Fewer Tools ↑" : `View All ${filteredDirectory.length} Calculators ↓`}
+              </button>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {[
-                { id: "sip" as CalculatorId, label: "SIP" },
-                { id: "home-loan" as CalculatorId, label: "Home Loan EMI" },
-                { id: "income-tax" as CalculatorId, label: "Income Tax" },
-                { id: "ppf" as CalculatorId, label: "PPF" },
-                { id: "retirement" as CalculatorId, label: "Retirement" },
-                { id: "gst" as CalculatorId, label: "GST" },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveCalcId(tab.id)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                    activeCalcId === tab.id
-                      ? "bg-[#246BFD] text-white"
-                      : "bg-[#F5F7FB] text-[#17243B] hover:bg-slate-200/70"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-6">
-            <CalculatorWrapper activeId={activeCalcId} />
-          </div>
+          )}
         </div>
       </section>
 
