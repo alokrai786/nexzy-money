@@ -29,12 +29,34 @@ export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<"all" | FintechCategorySlug>("all");
   const [activeCalcId, setActiveCalcId] = useState<CalculatorId>("sip");
-  const [activeTab, setActiveTab] = useState<"calculators" | "credit-cards" | "guides">("calculators");
+  const [activeTab, setActiveTab] = useState<"calculators" | "credit-cards" | "saved-workspace">("calculators");
+  const [savedPlans, setSavedPlans] = useState<{ id: string; name: string; targetAmount: number; savedAmount: number; targetYear: number }[]>([]);
+  const [searchHistory, setSearchHistory] = useState<string[]>([]);
+  useEffect(() => {
+    try {
+      const p = localStorage.getItem("nexzy_saved_plans_v1");
+      if (p) setSavedPlans(JSON.parse(p));
+      const h = localStorage.getItem("nexzy_search_history_v1");
+      if (h) setSearchHistory(JSON.parse(h));
+    } catch {}
+  }, []);
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (q.length < 2) return;
+    const t = setTimeout(() => {
+      setSearchHistory((prev) => {
+        const next = [q, ...prev.filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 8);
+        try { localStorage.setItem("nexzy_search_history_v1", JSON.stringify(next)); } catch {}
+        return next;
+      });
+    }, 700);
+    return () => clearTimeout(t);
+  }, [searchQuery]);
   useEffect(() => {
     const sync = () => {
       const h = window.location.hash;
       if (h === "#credit-cards") setActiveTab("credit-cards");
-      else if (h === "#personal-finance") setActiveTab("guides");
+      else if (h === "#saved-workspace") setActiveTab("saved-workspace");
       else if (h === "#financial-tools") setActiveTab("calculators");
       else return;
       document.getElementById("explore-hub")?.scrollIntoView({ behavior: "smooth" });
@@ -79,11 +101,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section id="explore-hub" className="container py-8 scroll-mt-20"><span id="financial-tools" /><span id="credit-cards" /><span id="personal-finance" />
+      <section id="explore-hub" className="container py-8 scroll-mt-20"><span id="financial-tools" /><span id="credit-cards" /><span id="saved-workspace" />
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
           <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
-            {(["calculators", "credit-cards", "guides"] as const).map((t) => (
-              <button key={t} type="button" onClick={() => setActiveTab(t)} className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-bold capitalize ${activeTab === t ? "bg-[#0F2342] text-white" : "text-slate-600 hover:text-slate-900"}`}>{t === "calculators" ? `All Calculators (${DIRECTORY_TOOLS.length})` : t.replace("-", " ")}</button>
+            {(["calculators", "credit-cards", "saved-workspace"] as const).map((t) => (
+              <button key={t} type="button" onClick={() => setActiveTab(t)} className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-bold capitalize ${activeTab === t ? "bg-[#0F2342] text-white" : "text-slate-600 hover:text-slate-900"}`}>{t === "calculators" ? `All Calculators (${DIRECTORY_TOOLS.length})` : t === "credit-cards" ? "Credit Cards" : "Saved Plans Workspace"}</button>
             ))}
           </div>
           <div className="flex items-center gap-3 text-xs"><Link href="/blog" className="font-semibold text-[#0F2342] hover:underline">Finance Guides →</Link><span>•</span><Link href="/saved-plans" className="font-semibold text-[#16A47B] hover:underline">Saved Plans</Link></div>
@@ -122,14 +144,44 @@ export default function HomePage() {
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><CreditCardIntelligence /></div>
           </div>
         )}
-        {activeTab === "guides" && (
-          <div className="mt-5 grid md:grid-cols-2 gap-4">
-            {DAILY_INSIGHTS.map((item) => (
-              <article key={item.title} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between">
-                <div><span className="text-[11px] font-bold uppercase text-[#16A47B]">{item.tag}</span><h2 className="mt-1 text-base font-bold">{item.title}</h2><p className="mt-2 text-xs text-slate-600">{item.summary}</p></div>
-                <Link href={item.linkHref} className="mt-4 text-xs font-bold text-[#0F2342] hover:text-[#16A47B]">{item.linkText}</Link>
-              </article>
-            ))}
+        {activeTab === "saved-workspace" && (
+          <div className="mt-5 grid lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="text-base font-bold text-slate-900">Saved Financial Plans ({savedPlans.length})</h2>
+                <Link href="/saved-plans" className="rounded-lg bg-[#0F2342] px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800">+ Manage / Add Plan</Link>
+              </div>
+              {savedPlans.length === 0 ? (
+                <p className="text-xs text-slate-600">No custom plans saved yet. Open <Link href="/saved-plans" className="font-semibold text-[#16A47B] underline">Saved Plans</Link> to create your first financial goal.</p>
+              ) : (
+                <div className="space-y-2.5">
+                  {savedPlans.map((p) => {
+                    const pct = Math.min(100, Math.round((p.savedAmount / Math.max(1, p.targetAmount)) * 100));
+                    return (
+                      <div key={p.id} className="rounded-lg border border-slate-100 bg-slate-50 p-3">
+                        <div className="flex justify-between text-xs font-bold text-slate-800"><span>{p.name} ({p.targetYear})</span><span>{pct}%</span></div>
+                        <p className="text-[11px] text-slate-600 mt-0.5">₹{p.savedAmount.toLocaleString("en-IN")} saved of ₹{p.targetAmount.toLocaleString("en-IN")}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+            <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="text-base font-bold text-slate-900">Recent Search History ({searchHistory.length})</h2>
+                {searchHistory.length > 0 && <button type="button" onClick={() => { setSearchHistory([]); try { localStorage.removeItem("nexzy_search_history_v1"); } catch {} }} className="text-xs font-semibold text-rose-600 hover:underline">Clear</button>}
+              </div>
+              {searchHistory.length === 0 ? (
+                <p className="text-xs text-slate-600">Your recent calculator searches will appear here automatically.</p>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {searchHistory.map((term) => (
+                    <button key={term} type="button" onClick={() => { setSearchQuery(term); setActiveTab("calculators"); }} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 hover:border-[#16A47B]">{term} ↗</button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         )}
         <div className="mt-8"><AdSlot slotId="nexzy-home-mid-banner" /></div>
