@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import CalculatorWrapper, { type CalculatorId } from "@/components/CalculatorCard";
 import { AdSlot } from "@/components/AdSlot";
@@ -30,6 +30,19 @@ export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<"all" | FintechCategorySlug>("all");
   const [activeCalcId, setActiveCalcId] = useState<CalculatorId>("sip");
   const [activeTab, setActiveTab] = useState<"calculators" | "credit-cards" | "guides">("calculators");
+  useEffect(() => {
+    const sync = () => {
+      const h = window.location.hash;
+      if (h === "#credit-cards") setActiveTab("credit-cards");
+      else if (h === "#personal-finance") setActiveTab("guides");
+      else if (h === "#financial-tools") setActiveTab("calculators");
+      else return;
+      document.getElementById("explore-hub")?.scrollIntoView({ behavior: "smooth" });
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
 
   const activeShortcut = WORKBENCH_SHORTCUTS.find((s) => s.id === activeCalcId) ?? WORKBENCH_SHORTCUTS[0];
   const filteredDirectory = useMemo(() => {
@@ -66,7 +79,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section id="explore-hub" className="container py-8">
+      <section id="explore-hub" className="container py-8 scroll-mt-20"><span id="financial-tools" /><span id="credit-cards" /><span id="personal-finance" />
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
           <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
             {(["calculators", "credit-cards", "guides"] as const).map((t) => (
