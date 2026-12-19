@@ -4,6 +4,7 @@ import Link from "next/link";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home" },
+  { href: "/#credit-cards", label: "Credit Card Engine" },
   { href: "/blog", label: "Financial Guides" },
   { href: "/emi-reminder", label: "EMI Reminder" },
   { href: "/about", label: "About" },
