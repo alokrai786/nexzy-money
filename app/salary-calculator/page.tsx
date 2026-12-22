@@ -3,7 +3,7 @@ import { CtcCalculator } from "@/components/CtcCalculator";
 export const metadata = {
   title: "CTC to In-Hand Salary Calculator India (FY 2026-27) | NexzyMoney",
   description: "Convert annual CTC to monthly in-hand take-home salary with PF, Professional Tax, and FY 2026-27 New vs Old tax regime deductions.",
-  alternates: { canonical: "https://nexzy.onlinesalary-calculator/" },
+  alternates: { canonical: "https://nexzy.online/salary-calculator/" },
 };
 const faqs = [
   { q: "How is monthly in-hand salary calculated from CTC in India?", a: "In-hand salary equals Gross Salary minus Employee EPF (12% of Basic), Professional Tax (up to Rs 200/month), and TDS income tax under your chosen tax regime." },

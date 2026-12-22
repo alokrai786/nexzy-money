@@ -3,7 +3,7 @@ import { SalaryHikeCalculator } from "@/components/SalaryHikeCalculator";
 export const metadata = {
   title: "Salary Hike Calculator India - CTC Increment & New Salary | NexzyMoney",
   description: "Calculate revised annual CTC, increment percentage, and monthly raise for Indian appraisals and job offers.",
-  alternates: { canonical: "https://nexzy.onlinesalary-hike-calculator/" },
+  alternates: { canonical: "https://nexzy.online/salary-hike-calculator/" },
 };
 const faqs = [
   { q: "How is salary hike percentage calculated in India?", a: "Use [(New CTC - Old CTC) / Old CTC] x 100. For example, moving from Rs 10,00,000 to Rs 11,50,000 is a 15% hike." },
