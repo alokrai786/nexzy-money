@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Stock Profit & Loss (P&L) Calculator – Equity Return Estimator",
   description: "Calculate net profit, loss, and percentage return on Indian stock market trades.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

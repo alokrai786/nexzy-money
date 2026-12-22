@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Calculate your new CTC and salary increment percentage instantly. Free Indian salary hike calculator with appraisal formula, FY 2026-27 take-home insights, and examples.",
   alternates: {
-    canonical: "https://nexzy.online/salary-hike-calculator/",
+    canonical: "https://nexzy.online",
   },
   openGraph: {
     title: "Salary Hike Calculator India - CTC Increment % & New Salary",

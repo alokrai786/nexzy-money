@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "NPS Vatsalya Calculator – Child Pension & Long-Term Wealth Corpus",
   description: "Estimate long-term retirement corpus built for a minor under the NPS Vatsalya scheme.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

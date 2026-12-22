@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Savings Goal Calculator – Monthly Saving Required for Any Target",
   description: "Calculate how much you need to save every month to hit a specific financial goal on time.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

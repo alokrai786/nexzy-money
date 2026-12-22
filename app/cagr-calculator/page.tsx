@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "CAGR Calculator India – Compound Annual Growth Rate Formula",
   description: "Calculate annualized return (CAGR) between initial investment value and final maturity value over any tenure.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

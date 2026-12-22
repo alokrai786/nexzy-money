@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Gold Jewellery Price Calculator India – Making Charges & 3% GST",
   description: "Calculate exact gold jewellery bill including 22K/24K rate, making charges, and 3% GST.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

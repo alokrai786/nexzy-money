@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Gratuity Calculator India – Formula & Tax-Free Eligibility",
   description: "Calculate eligible gratuity payout based on last drawn Basic + DA and completed years of service.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

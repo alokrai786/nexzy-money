@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Inflation Calculator India – Future Cost & Purchasing Power",
   description: "See how Indian inflation affects the future cost of expenses and the real value of your savings.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "RD Calculator India – Recurring Deposit Maturity & Interest Calculator",
   description: "Calculate Indian bank and post office Recurring Deposit (RD) maturity amount with quarterly compounding.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

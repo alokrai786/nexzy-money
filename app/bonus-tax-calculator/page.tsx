@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Annual Bonus In-Hand & Tax Calculator India",
   description: "Estimate post-tax take-home pay from your performance bonus based on your income tax slab.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

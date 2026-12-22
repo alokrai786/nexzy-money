@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Compound Interest Calculator India – Power of Compounding",
   description: "Calculate compound interest growth across monthly, quarterly, half-yearly, and annual compounding.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

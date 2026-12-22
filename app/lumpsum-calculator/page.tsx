@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Lumpsum Calculator India – One-Time Mutual Fund Return Estimator",
   description: "Calculate future maturity value and wealth gain on a one-time mutual fund or equity investment in India.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

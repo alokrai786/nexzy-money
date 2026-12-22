@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Simple Interest Calculator – Principal & Interest Formula",
   description: "Calculate simple interest and total maturity value for short-term loans and deposits.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Rule of 72 & 114 Calculator – Years to Double or Triple Money",
   description: "Estimate how many years it takes to double or triple your investment at any expected annual return rate.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

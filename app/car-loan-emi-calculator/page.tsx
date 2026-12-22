@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Car Loan EMI Calculator India – Auto Loan Monthly Payment",
   description: "Calculate your car loan EMI, down payment impact, and total interest payable.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

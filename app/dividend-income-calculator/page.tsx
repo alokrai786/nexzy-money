@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Dividend Income & Yield Calculator India – Annual Passive Income",
   description: "Calculate annual and monthly dividend income and effective yield on your stock portfolio.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

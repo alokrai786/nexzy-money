@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Crorepati SIP Calculator – Monthly SIP Needed for ₹1 Cr to ₹10 Cr",
   description: "Find the exact monthly SIP investment needed to reach ₹1 Crore, ₹2 Crore, ₹5 Crore, or ₹10 Crore.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {

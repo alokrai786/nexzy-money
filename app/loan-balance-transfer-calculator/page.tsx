@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Loan Balance Transfer Calculator – Refinance Savings Estimator",
   description: "Compare your existing loan interest rate against a lower balance transfer offer to calculate net savings.",
-  alternates: { canonical: "https://nexzy.online{slug}/" },
+  alternates: { canonical: "https://nexzy.online" },
 };
 
 export default function Page() {
