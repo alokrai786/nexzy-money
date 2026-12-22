@@ -4,7 +4,7 @@ export const metadata = {
   title: "Financial Disclaimer – NexzyMoney",
   description:
     "Important educational and financial disclaimer for NexzyMoney calculators, tax estimators, investment projections, and credit card comparisons.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/disclaimer/" },
 };
 
 export default function DisclaimerPage() {

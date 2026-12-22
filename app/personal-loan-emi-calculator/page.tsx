@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Personal Loan EMI Calculator India – Monthly Installment & Interest",
   description: "Estimate monthly EMI and total interest cost for an unsecured personal loan in India.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/personal-loan-emi-calculator/" },
 };
 
 export default function Page() {

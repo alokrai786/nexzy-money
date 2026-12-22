@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Rent vs Buy Home Calculator India – Net Worth Comparison",
   description: "Compare buying a house with a home loan against renting and investing the down payment & EMI surplus in SIP.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/rent-vs-buy-calculator/" },
 };
 
 export default function Page() {

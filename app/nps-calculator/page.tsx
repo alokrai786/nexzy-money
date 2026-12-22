@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "NPS Calculator India – National Pension System Corpus & Monthly Pension",
   description: "Calculate your NPS maturity corpus, tax-free lump-sum withdrawal, and estimated monthly annuity pension.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/nps-calculator/" },
 };
 
 export default function Page() {

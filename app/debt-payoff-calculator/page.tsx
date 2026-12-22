@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Debt Payoff Calculator – Credit Card & Loan Payoff Timeline",
   description: "Find out how fast you can become debt-free and how much interest you save by increasing monthly payments.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/debt-payoff-calculator/" },
 };
 
 export default function Page() {

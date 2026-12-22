@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Capital Gains Tax Calculator India – LTCG & STCG on Equity & Assets",
   description: "Estimate Short-Term and Long-Term Capital Gains tax on Indian stocks, mutual funds, and assets.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/capital-gains-tax-calculator/" },
 };
 
 export default function Page() {

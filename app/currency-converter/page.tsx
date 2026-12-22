@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Currency Converter India – INR to USD, EUR, GBP, AED & JPY",
   description: "Convert Indian Rupees (₹) to major global currencies with instant reverse conversion.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/currency-converter/" },
 };
 
 export default function Page() {

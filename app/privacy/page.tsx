@@ -4,7 +4,7 @@ export const metadata = {
   title: "Privacy Policy – NexzyMoney",
   description:
     "Read how NexzyMoney protects user privacy, processes calculator inputs locally in your browser, and handles analytics and Google AdSense cookies.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/privacy/" },
 };
 
 export default function PrivacyPage() {

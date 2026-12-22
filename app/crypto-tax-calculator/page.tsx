@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Crypto Tax Calculator India – 30% VDA Tax & 1% TDS Estimator",
   description: "Calculate flat 30% tax (plus 4% cess) and 1% TDS on Virtual Digital Assets (crypto) gains in India.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/crypto-tax-calculator/" },
 };
 
 export default function Page() {

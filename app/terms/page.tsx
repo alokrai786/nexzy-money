@@ -4,7 +4,7 @@ export const metadata = {
   title: "Terms and Conditions – NexzyMoney",
   description:
     "Terms and Conditions governing the use of NexzyMoney financial calculators, guides, credit card comparisons, and personal finance tools.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/terms/" },
 };
 
 export default function TermsPage() {

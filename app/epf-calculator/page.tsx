@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "EPF Calculator India – Employees Provident Fund Maturity & Corpus",
   description: "Estimate your EPF retirement balance including employee contribution, employer share, and annual EPFO interest.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/epf-calculator/" },
 };
 
 export default function Page() {

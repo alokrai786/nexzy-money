@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Stock Brokerage & Charges Calculator India – Delivery & Intraday",
   description: "Estimate brokerage, STT, exchange transaction charges, SEBI fees, stamp duty, and breakeven price.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/stock-brokerage-calculator/" },
 };
 
 export default function Page() {

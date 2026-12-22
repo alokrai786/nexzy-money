@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "HRA Exemption Calculator India – Income Tax Section 10(13A)",
   description: "Calculate tax-exempt and taxable House Rent Allowance (HRA) for metro and non-metro cities under the old tax regime.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/hra-calculator/" },
 };
 
 export default function Page() {

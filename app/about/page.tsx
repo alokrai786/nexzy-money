@@ -4,7 +4,7 @@ export const metadata = {
   title: "About NexzyMoney – Indian Personal Finance Calculators & Decision Tools",
   description:
     "Learn how NexzyMoney helps Indian households, salaried professionals, investors, and business owners make smarter money moves with transparent calculators.",
-  alternates: { canonical: "https://nexzy.online" },
+  alternates: { canonical: "https://nexzy.online/about/" },
 };
 
 export default function AboutPage() {
