@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "EMI Calculator India – Loan EMI, Total Interest & Principal Split",
   description: "Calculate monthly EMI, total interest payable, and principal breakup for any loan in India.",
-  alternates: { canonical: "https://nexzy.online{slug}" },
+  alternates: { canonical: "https://nexzy.online{slug}/" },
 };
 
 export default function Page() {

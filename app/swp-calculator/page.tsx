@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "SWP Calculator India – Systematic Withdrawal Plan & Remaining Corpus",
   description: "Estimate monthly cash flow and remaining mutual fund corpus over time using our Indian SWP calculator.",
-  alternates: { canonical: "https://nexzy.online{slug}" },
+  alternates: { canonical: "https://nexzy.online{slug}/" },
 };
 
 export default function Page() {

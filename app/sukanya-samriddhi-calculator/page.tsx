@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Sukanya Samriddhi Yojana (SSY) Calculator India – Maturity & Interest",
   description: "Calculate Sukanya Samriddhi Yojana maturity amount, total deposit, and tax-free interest earned for your daughter.",
-  alternates: { canonical: "https://nexzy.online{slug}" },
+  alternates: { canonical: "https://nexzy.online{slug}/" },
 };
 
 export default function Page() {

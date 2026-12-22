@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "FIRE Calculator India – Financial Independence & Early Retirement Corpus",
   description: "Calculate your Lean FIRE, Regular FIRE, and Fat FIRE corpus needed to retire early in India.",
-  alternates: { canonical: "https://nexzy.online{slug}" },
+  alternates: { canonical: "https://nexzy.online{slug}/" },
 };
 
 export default function Page() {

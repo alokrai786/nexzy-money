@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Stock Average Price Calculator – Share Averaging Down Tool",
   description: "Calculate your new average buy price and total share quantity after averaging down or adding shares.",
-  alternates: { canonical: "https://nexzy.online{slug}" },
+  alternates: { canonical: "https://nexzy.online{slug}/" },
 };
 
 export default function Page() {

@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Gold Loan EMI & Interest Calculator India – Per Gram LTV Estimate",
   description: "Estimate eligible gold loan amount, monthly interest, and total repayment based on gold weight and purity.",
-  alternates: { canonical: "https://nexzy.online{slug}" },
+  alternates: { canonical: "https://nexzy.online{slug}/" },
 };
 
 export default function Page() {
