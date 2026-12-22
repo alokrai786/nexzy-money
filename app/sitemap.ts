@@ -66,7 +66,7 @@ const paths = [
     "blog/fire-early-retirement-planning-india"
 ];
 return paths.map((p) => ({
-  url: `https://nexzy.online/${p}`,
+  url: p === "" ? "https://nexzy.online/" : `https://nexzy.online{p}/`,
   lastModified: new Date(),
   changeFrequency: "weekly",
   priority: p === "" ? 1 : 0.8,
