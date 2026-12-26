@@ -697,6 +697,7 @@ export default function IncomeTaxCalculatorPage() {
           </div>
         </section>
 
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 mt-8 space-y-3 text-sm text-slate-700 leading-relaxed"><h2 className="text-xl font-bold text-[#101C35]">Old vs New Tax Regime Breakeven Guide</h2><p>Under the New Tax Regime, salaried taxpayers receive a ₹75,000 standard deduction and lower slab rates, while forfeiting most Chapter VI-A deductions. The Old Regime generally saves more tax only when combined HRA, Section 80C (₹1.5L), 80D, and Section 24(b) home loan interest exceed ₹3.75L–₹4.25L.</p><p><strong>Worked Example (₹15 Lakh Salary):</strong> With zero deductions, the New Regime saves ~₹1.10 Lakh over the Old Regime. With ₹4.5 Lakh in HRA + 80C + 80D deductions, the Old Regime narrows or beats the New Regime.</p></section>
         {/* Footer note */}
         <div className="mt-8 pb-8 text-center text-xs leading-5 text-slate-500">
           Tax calculations are estimates for educational and planning
